@@ -1,0 +1,304 @@
+/* =========================================================
+   Projects — mission archive
+   ========================================================= */
+
+.proj-filters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 2.2rem;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgb(var(--iron-rgb) / 0.16);
+}
+
+.proj-filter {
+  position: relative;
+  isolation: isolate;
+  padding: 0.6rem 1.05rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.proj-filter:hover {
+  color: var(--eggshell);
+}
+
+.proj-filter.is-active {
+  color: var(--black);
+}
+
+.proj-filter-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 3px;
+  background: var(--gold);
+  box-shadow: 0 0 22px rgb(var(--gold-rgb) / 0.35);
+}
+
+.proj-filter-count {
+  margin-left: 0.5rem;
+  opacity: 0.65;
+}
+
+.proj-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 1.4rem;
+}
+
+.proj-cell {
+  display: flex;
+}
+
+.proj-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.proj-card:hover {
+  border-color: rgb(var(--gold-rgb) / 0.45);
+  box-shadow:
+    0 30px 80px -30px rgb(var(--gold-rgb) / 0.3),
+    0 24px 60px -24px rgb(var(--black-rgb) / 0.9);
+}
+
+/* Travelling light beam, only while hovered */
+.proj-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0 66%,
+    var(--gold) 80%,
+    var(--cherry) 90%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: spinAngle 3.2s linear infinite paused;
+}
+
+.proj-card:hover::after {
+  opacity: 1;
+  animation-play-state: running;
+}
+
+.proj-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 3px 3px 0 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--black);
+}
+
+.proj-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+  filter: saturate(0.75) contrast(1.05) brightness(0.82);
+  transition:
+    transform 0.9s var(--ease-out),
+    filter 0.5s ease;
+}
+
+.proj-card:hover .proj-media img {
+  transform: scale(1.1);
+  filter: saturate(1.05) contrast(1.05) brightness(1);
+}
+
+.proj-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgb(var(--gold-rgb) / 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, rgb(var(--black-rgb) / 0.05) 30%, rgb(var(--black-rgb) / 0.88) 100%);
+}
+
+.proj-scanbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1;
+  height: 30%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgb(var(--gold-rgb) / 0.22) 85%, rgb(var(--gold-rgb) / 0.55));
+  opacity: 0;
+}
+
+.proj-card:hover .proj-scanbar {
+  opacity: 1;
+  animation: scanDown 1.8s linear infinite;
+}
+
+.proj-id,
+.proj-cat {
+  position: absolute;
+  top: 0.8rem;
+  z-index: 2;
+  padding: 0.28rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.proj-id {
+  left: 0.8rem;
+  border: 1px solid rgb(var(--gold-rgb) / 0.45);
+  background: rgb(var(--black-rgb) / 0.82);
+  color: var(--gold);
+}
+
+.proj-cat {
+  right: 0.8rem;
+  background: var(--cherry);
+  color: var(--eggshell);
+}
+
+.proj-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.85rem;
+  padding: 1.3rem 1.4rem 1.4rem;
+}
+
+.proj-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.05em;
+  color: var(--eggshell);
+  transition: color 0.25s ease;
+}
+
+.proj-card:hover .proj-title {
+  color: var(--gold);
+}
+
+.proj-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.proj-tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.proj-tags li {
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: rgb(var(--iron-rgb) / 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--eggshell);
+}
+
+.proj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.3rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line);
+}
+
+.proj-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  transition:
+    color 0.2s ease,
+    text-shadow 0.2s ease,
+    gap 0.2s ease;
+}
+
+.proj-link:hover {
+  gap: 0.7rem;
+  color: var(--eggshell);
+  text-shadow: 0 0 10px var(--gold);
+}
+
+.proj-link.is-alt {
+  color: var(--muted);
+}
+
+.proj-link.is-alt:hover {
+  color: var(--eggshell);
+}
+
+.proj-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--gold-rgb) / 0.12), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.proj-card:hover .proj-glare {
+  opacity: 1;
+}
+
+@media (max-width: 560px) {
+  .proj-filters {
+    display: flex;
+  }
+
+  .proj-filter {
+    flex: 1 1 auto;
+    padding-inline: 0.7rem;
+  }
+}

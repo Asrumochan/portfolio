@@ -1,0 +1,238 @@
+/* =========================================================
+   Experience — flight log timeline
+   ========================================================= */
+
+.log {
+  position: relative;
+}
+
+.log-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--line);
+}
+
+.log-rail-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  background: linear-gradient(180deg, var(--gold), var(--cherry));
+  box-shadow: 0 0 12px rgb(var(--gold-rgb) / 0.6);
+}
+
+.log-rail-head {
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--eggshell);
+  box-shadow:
+    0 0 0 4px rgb(var(--gold-rgb) / 0.25),
+    0 0 20px var(--gold),
+    0 0 40px var(--gold);
+}
+
+.log-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2.2rem;
+}
+
+.log-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  align-items: start;
+}
+
+.log-entry .log-card {
+  grid-row: 1;
+}
+
+.log-entry.is-left .log-card {
+  grid-column: 1;
+}
+
+.log-entry.is-right .log-card {
+  grid-column: 3;
+}
+
+.log-node {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 1.3rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  color: var(--gold);
+}
+
+.log-node::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: rotate(45deg);
+  border: 1px solid var(--gold);
+  background: var(--black);
+  box-shadow:
+    0 0 18px rgb(var(--gold-rgb) / 0.4),
+    inset 0 0 10px rgb(var(--gold-rgb) / 0.25);
+}
+
+.log-node.is-edu {
+  color: var(--eggshell);
+}
+
+.log-node.is-edu::before {
+  border-color: var(--cherry);
+  background: rgb(var(--cherry-rgb) / 0.25);
+  box-shadow:
+    0 0 18px rgb(var(--cherry-rgb) / 0.55),
+    inset 0 0 10px rgb(var(--cherry-rgb) / 0.35);
+}
+
+.log-node svg {
+  position: relative;
+}
+
+.log-card {
+  padding: 1.3rem 1.4rem 1.4rem;
+}
+
+/* Connector from card to node */
+.log-card::after {
+  content: "";
+  position: absolute;
+  top: 2.75rem;
+  width: 30px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.log-entry.is-left .log-card::after {
+  left: 100%;
+  background: linear-gradient(90deg, var(--line), var(--gold));
+}
+
+.log-entry.is-right .log-card::after {
+  right: 100%;
+  background: linear-gradient(270deg, var(--line), var(--gold));
+}
+
+.log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.log-id {
+  padding: 0.15rem 0.45rem;
+  background: var(--gold);
+  color: var(--black);
+  font-weight: 600;
+}
+
+.log-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+}
+
+.log-role {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.04em;
+  color: var(--eggshell);
+}
+
+.log-org {
+  margin: 0.3rem 0 0.75rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.log-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.log-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgb(var(--cherry-rgb) / 0.65);
+  background: rgb(var(--cherry-rgb) / 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--eggshell);
+}
+
+@media (max-width: 760px) {
+  .log-rail {
+    left: 23px;
+  }
+
+  .log-list {
+    gap: 1.4rem;
+  }
+
+  .log-entry {
+    grid-template-columns: 46px minmax(0, 1fr);
+    column-gap: 1.1rem;
+  }
+
+  .log-entry.is-left .log-card,
+  .log-entry.is-right .log-card {
+    grid-column: 2;
+  }
+
+  .log-node {
+    grid-column: 1;
+    width: 38px;
+    height: 38px;
+    margin-top: 1.1rem;
+    font-size: 0.9rem;
+  }
+
+  .log-entry.is-left .log-card::after,
+  .log-entry.is-right .log-card::after {
+    left: auto;
+    right: 100%;
+    width: 1.1rem;
+    top: 2.3rem;
+    background: linear-gradient(270deg, var(--line), var(--gold));
+  }
+
+  .log-card {
+    padding: 1.1rem 1.1rem 1.2rem;
+  }
+}

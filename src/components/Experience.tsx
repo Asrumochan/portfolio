@@ -1,140 +1,78 @@
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { FaGraduationCap } from "react-icons/fa";
+import { FiBriefcase, FiCalendar } from "react-icons/fi";
+import { experience } from "../constants/portfolioData";
+import { scaleIn, slideIn } from "../animations/variants";
+import { cn } from "../utils/cn";
+import SectionHeading from "./ui/SectionHeading";
 
-const timeline = [
-  {
-    year: "Apr 2025 – Present",
-    role: "Senior Software Developer",
-    org: "Cognizant",
-    description:
-      "Building and enhancing enterprise React applications, developing scalable frontend solutions, integrating REST APIs, and contributing to cloud-native deployments and AI-assisted development workflows.",
-  },
-  {
-    year: "May 2022 – Mar 2025",
-    role: "Full Stack Developer",
-    org: "Cognizant",
-    description:
-      "Developed full-stack web applications using React.js, Node.js, Express.js, and MongoDB. Built reusable UI components, developed REST APIs, optimized application performance, and collaborated with cross-functional teams to deliver enterprise solutions.",
-  },
-  {
-    year: "Jan 2022 – Mar 2022",
-    role: "Web Development Trainee",
-    org: "Cognizant",
-    description:
-      "Built a strong foundation in web development by creating small-scale applications with HTML, CSS, JavaScript, and React. Focused on responsive design, reusable components, API integration, and modern frontend development best practices.",
-  },
-  {
-    year: "2022",
-    role: "B.Tech in Electrical Engineering",
-    org: "Veer Surendra Sai University of Technology (VSSUT), Burla",
-    description:
-      "Graduated with an 7.64 CGPA, building a strong foundation in analytical thinking, software development, and problem-solving.",
-  },
-];
+const fromLeft = slideIn("left");
+const fromRight = slideIn("right");
 
 function Experience() {
-  const [scrollingDown, setScrollingDown] = useState(true);
-  const [progress, setProgress] = useState(0);
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== "undefined" ? window.innerWidth <= 820 : false,
-  );
-  const lastY = useRef(0);
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const onResize = () => {
-      setIsMobile(window.innerWidth <= 820);
-    };
-
-    onResize();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const currentY = window.scrollY;
-      const delta = currentY - lastY.current;
-
-      if (Math.abs(delta) > 2) {
-        setScrollingDown(delta > 0);
-      }
-
-      if (sectionRef.current) {
-        const rect = sectionRef.current.getBoundingClientRect();
-        const total = rect.height + window.innerHeight;
-        const seen = window.innerHeight - rect.top;
-        const value = Math.min(1, Math.max(0, seen / total));
-        setProgress(value);
-      }
-
-      lastY.current = currentY;
-    };
-
-    lastY.current = window.scrollY;
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const logRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: logRef, offset: ["start 75%", "end 60%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
+  const headTop = useTransform(fill, (value) => `${value * 100}%`);
 
   return (
-    <section
-      ref={sectionRef}
-      id="experience"
-      className="section experience-section"
-    >
-      <div className="experience-scene">
-        <motion.article
-          className="experience-board"
-          initial={{ opacity: 0.55, rotateX: -24, y: 80, scale: 0.92 }}
-          animate={
-            isMobile
-              ? { opacity: 1, rotateX: 0, y: 0, z: 0, scale: 1 }
-              : scrollingDown
-              ? { opacity: 1, rotateX: 0, y: 0, z: 0, scale: 1 }
-              : { opacity: 0.88, rotateX: -17, y: 28, z: -70, scale: 0.95 }
-          }
-          transition={{ duration: 0.62, ease: [0.22, 0.61, 0.36, 1] }}
-          viewport={{ once: true, amount: 0.35 }}
-        >
-          <div className="experience-head">
-            <span>Career Board</span>
-            <h3>Experience</h3>
-            <p>
-              A snapshot of my journey building scalable products across teams
-              and domains.
-            </p>
-          </div>
+    <section id="experience" className="section">
+      <span className="section-glow" style={{ bottom: "-10%", right: "-30%" }} aria-hidden="true" />
 
-          <div className="experience-timeline">
-            <div className="experience-progress-track" aria-hidden="true">
-              <div
-                className="experience-progress-fill"
-                style={{ height: `${Math.round(progress * 100)}%` }}
-              />
-            </div>
-            <div className="experience-timeline-items">
-              {timeline.map((item, index) => (
-                <div
-                  className={`experience-entry ${index % 2 === 0 ? "left" : "right"} ${
-                    !isMobile && progress * timeline.length >= index + 1
-                      ? "is-active"
-                      : ""
-                  }`}
-                  key={`${item.year}-${item.role}`}
-                >
-                  <div className="experience-dot" />
-                  <div className="experience-node">
-                    <span className="experience-year">{item.year}</span>
-                    <h4>{item.role}</h4>
-                    <p className="experience-org">{item.org}</p>
-                    <p className="experience-description">{item.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </motion.article>
+      <SectionHeading
+        index="04"
+        kicker="Flight Log"
+        title="Career"
+        accent="Trajectory"
+        subtitle="A snapshot of my journey building scalable products across teams and domains."
+      />
+
+      <div className="log" ref={logRef}>
+        <div className="log-rail" aria-hidden="true">
+          <motion.div className="log-rail-fill" style={{ scaleY: fill }} />
+          <motion.div className="log-rail-head" style={{ top: headTop }} />
+        </div>
+
+        <ol className="log-list">
+          {experience.map((item, index) => {
+            const isLeft = index % 2 === 0;
+            const isEducation = item.kind === "education";
+            const isCurrent = item.period.includes("Present");
+            const Icon = isEducation ? FaGraduationCap : FiBriefcase;
+
+            return (
+              <motion.li
+                key={`${item.period}-${item.role}`}
+                className={cn("log-entry", isLeft ? "is-left" : "is-right")}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, amount: 0.35 }}
+              >
+                <motion.div className={cn("log-node", isEducation && "is-edu")} variants={scaleIn} aria-hidden="true">
+                  <Icon />
+                </motion.div>
+
+                <motion.article className="hud-panel hud-corners log-card" variants={isLeft ? fromLeft : fromRight}>
+                  <header className="log-meta">
+                    <span className="log-id">LOG_{String(index + 1).padStart(2, "0")}</span>
+                    <span className="log-date">
+                      <FiCalendar aria-hidden="true" /> {item.period}
+                    </span>
+                  </header>
+                  <h3 className="log-role">{item.role}</h3>
+                  <p className="log-org">{item.org}</p>
+                  <p className="log-desc">{item.description}</p>
+                  {isCurrent ? (
+                    <span className="log-live">
+                      <span className="led is-cherry" /> Current mission
+                    </span>
+                  ) : null}
+                </motion.article>
+              </motion.li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

@@ -13,6 +13,14 @@ export type Project = {
   demo: string;
 };
 
+export type ExperienceItem = {
+  period: string;
+  role: string;
+  org: string;
+  description: string;
+  kind: "work" | "education";
+};
+
 export const navLinks = [
   "About",
   "Skills",
@@ -108,6 +116,41 @@ export const projects: Project[] = [
       "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
     github: "https://github.com/",
     demo: "https://example.com",
+  },
+];
+
+export const experience: ExperienceItem[] = [
+  {
+    period: "Apr 2025 – Present",
+    role: "Senior Software Developer",
+    org: "Cognizant",
+    description:
+      "Building and enhancing enterprise React applications, developing scalable frontend solutions, integrating REST APIs, and contributing to cloud-native deployments and AI-assisted development workflows.",
+    kind: "work",
+  },
+  {
+    period: "May 2022 – Mar 2025",
+    role: "Full Stack Developer",
+    org: "Cognizant",
+    description:
+      "Developed full-stack web applications using React.js, Node.js, Express.js, and MongoDB. Built reusable UI components, developed REST APIs, optimized application performance, and collaborated with cross-functional teams to deliver enterprise solutions.",
+    kind: "work",
+  },
+  {
+    period: "Jan 2022 – Mar 2022",
+    role: "Web Development Trainee",
+    org: "Cognizant",
+    description:
+      "Built a strong foundation in web development by creating small-scale applications with HTML, CSS, JavaScript, and React. Focused on responsive design, reusable components, API integration, and modern frontend development best practices.",
+    kind: "work",
+  },
+  {
+    period: "2022",
+    role: "B.Tech in Electrical Engineering",
+    org: "Veer Surendra Sai University of Technology (VSSUT), Burla",
+    description:
+      "Graduated with an 7.64 CGPA, building a strong foundation in analytical thinking, software development, and problem-solving.",
+    kind: "education",
   },
 ];
 

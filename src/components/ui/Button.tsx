@@ -33,21 +33,31 @@ function Button({
   icon,
   ...rest
 }: ButtonProps) {
-  const classes = cn("ui-btn", `ui-btn-${variant}`, className);
+  const classes = cn("btn", `btn-${variant}`, className);
+
+  const content = (
+    <>
+      <span className="btn-bg" aria-hidden="true" />
+      <span className="btn-label">{children}</span>
+      {icon ? (
+        <span className="btn-icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
+    </>
+  );
 
   if ("href" in rest && typeof rest.href === "string") {
     return (
       <a {...rest} className={classes}>
-        <span className="ui-btn-label">{children}</span>
-        {icon ? <span className="ui-btn-icon">{icon}</span> : null}
+        {content}
       </a>
     );
   }
 
   return (
     <button {...rest} className={classes}>
-      <span className="ui-btn-label">{children}</span>
-      {icon ? <span className="ui-btn-icon">{icon}</span> : null}
+      {content}
     </button>
   );
 }

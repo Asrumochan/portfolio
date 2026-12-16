@@ -1,0 +1,515 @@
+/* =========================================================
+   About — subject profile
+   ========================================================= */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.about-body {
+  padding: 1.6rem 1.6rem 1.8rem;
+}
+
+.about-cmd {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+.about-cmd span {
+  margin-right: 0.45rem;
+  color: var(--gold);
+}
+
+.about-lead {
+  margin: 0 0 1.6rem;
+  font-size: 1.1rem;
+  line-height: 1.85;
+  color: var(--eggshell);
+}
+
+.about-lead strong {
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.about-specs {
+  margin: 0 0 1.6rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+}
+
+.about-specs div {
+  padding-left: 0.85rem;
+  border-left: 2px solid var(--gold);
+}
+
+.about-specs div:nth-child(even) {
+  border-left-color: var(--cherry);
+}
+
+.about-specs dt {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.about-specs dd {
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+  color: var(--eggshell);
+}
+
+.about-specs dd.is-live {
+  color: var(--gold);
+}
+
+.module-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.module-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: rgb(var(--iron-rgb) / 0.3);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--eggshell);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.module-chip svg {
+  color: var(--gold);
+}
+
+.module-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  background: rgb(var(--gold-rgb) / 0.12);
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-height: 180px;
+  padding: 1.4rem 1.3rem;
+  transition: border-color 0.3s ease;
+}
+
+.stat-card:hover {
+  border-color: var(--line-strong);
+}
+
+.stat-gauge {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  color: var(--gold);
+}
+
+.stat-gauge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px dashed rgb(var(--gold-rgb) / 0.5);
+  animation: spin 16s linear infinite;
+}
+
+.stat-gauge::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--cherry);
+  animation: spin 3s linear infinite;
+}
+
+.stat-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.3rem, 1.6rem + 2.2vw, 3.3rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: var(--grad-heat);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* =========================================================
+   Skills — orbital tech system
+   ========================================================= */
+
+.tone-gold {
+  --tone: var(--gold);
+}
+
+.tone-cherry {
+  --tone: var(--cherry);
+}
+
+.tone-eggshell {
+  --tone: var(--eggshell);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+.orbit {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.orbit-radar {
+  position: absolute;
+  inset: 1%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgb(var(--gold-rgb) / 0.16), transparent 22%);
+  animation: spin 7s linear infinite;
+}
+
+.orbit-radar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    transparent 0 32%,
+    rgb(var(--gold-rgb) / 0.08) 32.5%,
+    transparent 33.2%,
+    transparent 65%,
+    rgb(var(--gold-rgb) / 0.08) 65.5%,
+    transparent 66.2%
+  );
+}
+
+/* A small "star" core: eggshell → gold → cherry → black */
+.orbit-core {
+  position: absolute;
+  inset: 38%;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.15rem;
+  color: var(--black);
+  background: radial-gradient(circle at 35% 30%, var(--eggshell) 0%, var(--gold) 30%, var(--cherry) 72%, var(--black) 100%);
+  box-shadow:
+    0 0 40px rgb(var(--gold-rgb) / 0.5),
+    0 0 90px rgb(var(--cherry-rgb) / 0.45),
+    inset -8px -10px 22px rgb(var(--black-rgb) / 0.45);
+  animation: orbBreath 4s ease-in-out infinite;
+}
+
+.orbit-core svg {
+  font-size: 1.6rem;
+}
+
+.orbit-core span {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+}
+
+.orbit-ring {
+  position: absolute;
+  inset: calc(50% - var(--r));
+  border-radius: 50%;
+  border: 1px dashed color-mix(in srgb, var(--tone) 40%, transparent);
+  pointer-events: none;
+  animation: spin var(--dur) linear infinite;
+}
+
+.orbit-ring[data-reverse] {
+  animation-direction: reverse;
+}
+
+.orbit-slot {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--a));
+}
+
+.orbit-pos {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--a)));
+}
+
+.orbit-spin {
+  animation: spin var(--dur) linear infinite reverse;
+}
+
+.orbit-ring[data-reverse] .orbit-spin {
+  animation-direction: normal;
+}
+
+.orbit-node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--tone) 65%, transparent);
+  background: rgb(var(--black-rgb) / 0.94);
+  font-size: 1.3rem;
+  color: var(--tone);
+  pointer-events: auto;
+  box-shadow:
+    0 0 18px -3px color-mix(in srgb, var(--tone) 75%, transparent),
+    inset 0 0 12px -4px var(--tone);
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s ease;
+}
+
+.orbit-node::after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  background: rgb(var(--black-rgb) / 0.94);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--eggshell);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.orbit-node:hover {
+  transform: scale(1.18);
+  box-shadow: 0 0 26px color-mix(in srgb, var(--tone) 90%, transparent);
+}
+
+.orbit-node:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.orbit:hover .orbit-ring,
+.orbit:hover .orbit-spin,
+.orbit:hover .orbit-radar {
+  animation-play-state: paused;
+}
+
+/* Skill panels */
+.skill-panels {
+  display: grid;
+  gap: 1rem;
+}
+
+.skill-panel {
+  --corner: var(--tone);
+  padding: 1.2rem 1.3rem 1.3rem;
+}
+
+.skill-panel::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 18%;
+  bottom: 18%;
+  width: 2px;
+  background: var(--tone);
+  box-shadow: 0 0 12px var(--tone);
+}
+
+.skill-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.skill-panel-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--tone) 14%, transparent);
+  color: var(--tone);
+}
+
+.skill-panel-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--eggshell);
+}
+
+.skill-panel-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.55rem;
+}
+
+.skill-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 3px;
+  background: rgb(var(--iron-rgb) / 0.16);
+  font-size: 0.92rem;
+  color: var(--eggshell);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.skill-tile svg {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+  color: var(--tone);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--tone) 60%, transparent));
+}
+
+.skill-tile:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--tone) 75%, transparent);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  box-shadow: 0 0 22px -8px var(--tone);
+}
+
+@keyframes orbBreath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 960px) {
+  .about-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .orbit {
+    width: min(100%, 400px);
+  }
+}
+
+@media (max-width: 560px) {
+  .about-body {
+    padding: 1.3rem 1.15rem 1.4rem;
+  }
+
+  .about-specs {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    min-height: 150px;
+    padding: 1.1rem;
+  }
+
+  .stat-gauge {
+    top: 0.9rem;
+    right: 0.9rem;
+    width: 42px;
+    height: 42px;
+    font-size: 1rem;
+  }
+
+  .orbit-node {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .skill-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,311 @@
+/* =========================================================
+   HUD navigation bar
+   ========================================================= */
+
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.nav.is-scrolled {
+  background: rgb(var(--black-rgb) / 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  border-bottom-color: var(--line);
+  box-shadow: 0 10px 40px -20px rgb(var(--black-rgb) / 0.9);
+}
+
+.nav.is-scrolled::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(var(--gold-rgb) / 0.6), rgb(var(--cherry-rgb) / 0.6), transparent);
+}
+
+.nav-inner {
+  width: var(--container);
+  height: var(--nav-h);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-logo {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+
+.nav-logo svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 6px rgb(var(--gold-rgb) / 0.55));
+  transition: transform 0.8s var(--ease-out);
+}
+
+.nav-brand:hover .nav-logo svg {
+  transform: rotate(360deg);
+}
+
+.nav-logo-text {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+
+.nav-brand-text {
+  display: grid;
+  line-height: 1.2;
+}
+
+.nav-brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.84rem;
+  letter-spacing: 0.2em;
+  color: var(--eggshell);
+}
+
+.nav-brand-role {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.nav-links {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.nav-link {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.nav-idx {
+  font-size: 0.64rem;
+  color: var(--cherry);
+  font-weight: 600;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--eggshell);
+}
+
+.nav-indicator {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid rgb(var(--gold-rgb) / 0.3);
+  border-radius: 3px;
+  background: linear-gradient(180deg, rgb(var(--gold-rgb) / 0.12), rgb(var(--gold-rgb) / 0.02));
+  box-shadow: 0 0 18px -4px rgb(var(--gold-rgb) / 0.35);
+}
+
+.nav-indicator::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 10px var(--gold);
+}
+
+.nav-hud {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgb(var(--iron-rgb) / 0.18);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nav-hud b {
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.nav-burger {
+  display: none;
+  position: relative;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: rgb(var(--gold-rgb) / 0.06);
+  cursor: pointer;
+}
+
+.nav-burger span {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  height: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgb(var(--gold-rgb) / 0.8);
+  transition:
+    transform 0.3s var(--ease-out),
+    top 0.3s var(--ease-out);
+}
+
+.nav-burger span:nth-child(1) {
+  top: 15px;
+}
+
+.nav-burger span:nth-child(2) {
+  top: 25px;
+}
+
+.nav-burger.is-open span:nth-child(1) {
+  top: 20px;
+  transform: rotate(45deg);
+}
+
+.nav-burger.is-open span:nth-child(2) {
+  top: 20px;
+  transform: rotate(-45deg);
+}
+
+/* Mobile full-screen menu */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: grid;
+  align-content: center;
+  padding: calc(var(--nav-h) + 1rem) 8vw 3rem;
+  background: rgb(var(--black-rgb) / 0.95);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.nav-overlay::before {
+  content: "";
+  position: absolute;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  height: 6px;
+  opacity: 0.55;
+  background: repeating-linear-gradient(-45deg, var(--gold) 0 8px, var(--black) 8px 16px);
+}
+
+.nav-overlay-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+
+.nav-overlay-link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 6vw, 2.1rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--eggshell);
+}
+
+.nav-overlay-link span {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--cherry);
+}
+
+.nav-overlay-link.is-active {
+  color: var(--gold);
+  text-shadow: 0 0 18px rgb(var(--gold-rgb) / 0.45);
+}
+
+.nav-overlay-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+@media (max-width: 1200px) {
+  .nav-hud {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-burger {
+    display: block;
+  }
+}
+
+@media (min-width: 961px) {
+  .nav-overlay {
+    display: none;
+  }
+}

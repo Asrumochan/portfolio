@@ -1,9 +1,11 @@
-import { useScrollProgress } from '../hooks/useScrollProgress';
+import { motion, useScroll, useSpring } from "framer-motion";
 
+/** Thin gold→cherry beam across the top showing page scroll progress. */
 function ScrollProgress() {
-  const progress = useScrollProgress();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
-  return <div className="scroll-progress" style={{ width: `${progress}%` }} aria-hidden="true" />;
+  return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />;
 }
 
 export default ScrollProgress;

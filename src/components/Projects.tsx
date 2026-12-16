@@ -1,178 +1,140 @@
-import { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
-import { projects } from '../constants/portfolioData';
-import { cn } from '../utils/cn';
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { FiArrowUpRight, FiGithub } from "react-icons/fi";
+import { projects } from "../constants/portfolioData";
+import type { Project } from "../constants/portfolioData";
+import { easeOut } from "../animations/variants";
+import { cn } from "../utils/cn";
+import SectionHeading from "./ui/SectionHeading";
+import TiltCard from "./ui/TiltCard";
 
-const filters = ['all', 'fullstack', 'frontend', 'ai'] as const;
+type Category = Project["category"];
+type Filter = "all" | Category;
 
-type Filter = (typeof filters)[number];
+const categoryLabels: Record<Category, string> = {
+  fullstack: "Full Stack",
+  frontend: "Frontend",
+  ai: "AI",
+};
+
+const categoryOrder: Category[] = ["fullstack", "frontend", "ai"];
+
+/* Only show filters that actually have projects */
+const filters: { id: Filter; label: string; count: number }[] = [
+  { id: "all", label: "All", count: projects.length },
+  ...categoryOrder
+    .map((id) => ({
+      id,
+      label: categoryLabels[id],
+      count: projects.filter((project) => project.category === id).length,
+    }))
+    .filter((filter) => filter.count > 0),
+];
+
+const archive = projects.map((project, index) => ({
+  ...project,
+  code: `PRJ_${String(index + 1).padStart(2, "0")}`,
+}));
 
 function Projects() {
-  const [activeFilter, setActiveFilter] = useState<Filter>('all');
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth <= 820 : false,
+  const [filter, setFilter] = useState<Filter>("all");
+
+  const visible = useMemo(
+    () => (filter === "all" ? archive : archive.filter((project) => project.category === filter)),
+    [filter],
   );
-
-  const filtered = useMemo(() => {
-    if (activeFilter === 'all') {
-      return projects;
-    }
-
-    return projects.filter((project) => project.category === activeFilter);
-  }, [activeFilter]);
-
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [activeFilter]);
-
-  useEffect(() => {
-    const onResize = () => {
-      setIsMobile(window.innerWidth <= 820);
-    };
-
-    onResize();
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
-
-  useEffect(() => {
-    if (filtered.length <= 1) {
-      return;
-    }
-
-    const id = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % filtered.length);
-    }, 3600);
-
-    return () => window.clearInterval(id);
-  }, [filtered.length]);
-
-  const angleStep = filtered.length ? 360 / filtered.length : 0;
-
-  const goPrev = () => {
-    setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
-  };
-
-  const goNext = () => {
-    setActiveIndex((prev) => (prev + 1) % filtered.length);
-  };
 
   return (
     <section id="projects" className="section">
-      <h3>Projects</h3>
-      <div className="project-filters">
-        {filters.map((filter) => (
-          <button
-            key={filter}
-            className={cn('chip', activeFilter === filter && 'chip-active')}
-            onClick={() => setActiveFilter(filter)}
-          >
-            {filter.toUpperCase()}
-          </button>
-        ))}
-      </div>
-      <div className="project-carousel">
-        {isMobile ? (
-          <div className="mobile-project-carousel">
-            <article className="glass-card project-card mobile-project-card" key={filtered[activeIndex]?.title}>
-              <div className="project-media">
-                <img
-                  src={filtered[activeIndex]?.image}
-                  alt={`${filtered[activeIndex]?.title} cover`}
-                  loading="lazy"
-                />
-                <div className="project-overlay" />
-              </div>
-              <div className="project-content">
-                <h4>{filtered[activeIndex]?.title}</h4>
-                <p>{filtered[activeIndex]?.description}</p>
-                <ul className="tags">
-                  {filtered[activeIndex]?.tech.map((stack) => (
-                    <li key={stack}>{stack}</li>
-                  ))}
-                </ul>
-                <div className="actions-row">
-                  <a href={filtered[activeIndex]?.demo} target="_blank" rel="noreferrer">
-                    View Live Demo
-                  </a>
-                  <a href={filtered[activeIndex]?.github} target="_blank" rel="noreferrer">
-                    Explore Code
-                  </a>
-                </div>
-              </div>
-            </article>
+      <SectionHeading
+        index="03"
+        kicker="Mission Archive"
+        title="Featured"
+        accent="Projects"
+        subtitle="Selected builds from the archive — games, storefronts and AI experiments. Hover a card to scan it."
+      />
 
-            <div className="mobile-carousel-controls">
-              <button className="carousel-nav" onClick={goPrev} aria-label="Previous project">
-                ‹
-              </button>
-              <button className="carousel-nav" onClick={goNext} aria-label="Next project">
-                ›
-              </button>
-            </div>
-          </div>
-        ) : null}
-
-        {!isMobile ? (
-        <div className="carousel-shell">
-          <button className="carousel-nav" onClick={goPrev} aria-label="Previous project">
-            ‹
-          </button>
-          <div className="project-stage">
-            <motion.div
-              className="project-ring"
-              animate={{ rotateY: -activeIndex * angleStep }}
-              transition={{ duration: 0.85, ease: [0.22, 0.61, 0.36, 1] }}
-            >
-              {filtered.map((project, index) => (
-                <article
-                  className="glass-card project-card project-card-3d"
-                  key={project.title}
-                  style={{ transform: `rotateY(${index * angleStep}deg) translateZ(var(--carousel-radius))` }}
-                >
-                  <div className="project-media">
-                    <img src={project.image} alt={`${project.title} cover`} loading="lazy" />
-                    <div className="project-overlay" />
-                  </div>
-                  <div className="project-content">
-                    <h4>{project.title}</h4>
-                    <p>{project.description}</p>
-                    <ul className="tags">
-                      {project.tech.map((stack) => (
-                        <li key={stack}>{stack}</li>
-                      ))}
-                    </ul>
-                    <div className="actions-row">
-                      <a href={project.demo} target="_blank" rel="noreferrer">
-                        View Live Demo
-                      </a>
-                      <a href={project.github} target="_blank" rel="noreferrer">
-                        Explore Code
-                      </a>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </motion.div>
-          </div>
-          <button className="carousel-nav" onClick={goNext} aria-label="Next project">
-            ›
-          </button>
-        </div>
-        ) : null}
-
-        <div className="carousel-dots" aria-label="Project selector">
-          {filtered.map((project, index) => (
+      <div className="proj-filters" role="tablist" aria-label="Filter projects by category">
+        {filters.map((item) => {
+          const isActive = item.id === filter;
+          return (
             <button
-              key={project.title}
-              className={cn('carousel-dot', index === activeIndex && 'carousel-dot-active')}
-              onClick={() => setActiveIndex(index)}
-              aria-label={`Go to ${project.title}`}
-            />
-          ))}
-        </div>
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={cn("proj-filter", isActive && "is-active")}
+              onClick={() => setFilter(item.id)}
+            >
+              {isActive ? (
+                <motion.span
+                  layoutId="proj-filter-bg"
+                  className="proj-filter-bg"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                />
+              ) : null}
+              {item.label}
+              <span className="proj-filter-count">{String(item.count).padStart(2, "0")}</span>
+            </button>
+          );
+        })}
       </div>
+
+      <motion.ul className="proj-grid" layout>
+        <AnimatePresence mode="popLayout">
+          {visible.map((project, index) => (
+            <motion.li
+              key={project.title}
+              className="proj-cell"
+              layout
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.6,
+                delay: (index % 3) * 0.08,
+                ease: easeOut,
+                layout: { duration: 0.45, ease: easeOut },
+              }}
+            >
+              <TiltCard className="hud-panel hud-corners proj-card">
+                <div className="proj-media">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="proj-scanbar" aria-hidden="true" />
+                  <span className="proj-id">{project.code}</span>
+                  <span className="proj-cat">{categoryLabels[project.category]}</span>
+                </div>
+
+                <div className="proj-body">
+                  <h3 className="proj-title">{project.title}</h3>
+                  <p className="proj-desc">{project.description}</p>
+                  <ul className="proj-tags" aria-label="Tech stack">
+                    {project.tech.map((stack) => (
+                      <li key={stack}>{stack}</li>
+                    ))}
+                  </ul>
+                  <div className="proj-actions">
+                    <a className="proj-link" href={project.demo} target="_blank" rel="noreferrer">
+                      Live demo <FiArrowUpRight aria-hidden="true" />
+                    </a>
+                    <a className="proj-link is-alt" href={project.github} target="_blank" rel="noreferrer">
+                      <FiGithub aria-hidden="true" /> Source
+                    </a>
+                  </div>
+                </div>
+
+                <span className="proj-glare" aria-hidden="true" />
+              </TiltCard>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </motion.ul>
     </section>
   );
 }

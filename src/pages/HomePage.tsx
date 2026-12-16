@@ -6,6 +6,7 @@ import Hero from "../components/Hero";
 import Projects from "../components/Projects";
 import Skills from "../components/Skills";
 import Seo from "../components/Seo";
+import TechTicker from "../components/TechTicker";
 
 function HomePage() {
   return (
@@ -15,6 +16,7 @@ function HomePage() {
         description="Premium portfolio of Asrumochan Parida, a remote-ready full stack developer specializing in React, Node.js, Express, and MongoDB."
       />
       <Hero />
+      <TechTicker />
       <About />
       <Skills />
       <Projects />
