@@ -150,13 +150,12 @@
   color: var(--muted);
 }
 
-/* Inline image — only for touch devices (mouse users get the cursor preview) */
+/* Inline picture — only for touch devices (mouse users get the cursor preview) */
 .mission-thumb {
+  display: block;
   width: 100%;
   max-width: 520px;
-  aspect-ratio: 16 / 9;
   margin-top: 1rem;
-  object-fit: cover;
   border: 1px solid var(--line);
   border-radius: 4px;
 }
@@ -250,12 +249,157 @@
     0 0 40px -10px rgb(var(--accent-2-rgb) / 0.6);
 }
 
-.mission-preview img {
+.mission-preview-visual {
+  position: absolute;
+  inset: 0;
+}
+
+.mission-preview-visual > * {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* =========================================================
+   Project pictures: built-in illustrations (or screenshots)
+   ========================================================= */
+
+.project-shot {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.project-art {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background:
+    radial-gradient(circle at 22% 18%, rgb(var(--accent-3-rgb) / 0.45), transparent 55%),
+    radial-gradient(circle at 88% 92%, rgb(var(--accent-2-rgb) / 0.3), transparent 50%),
+    linear-gradient(160deg, var(--surface), var(--bg));
+}
+
+/* Blueprint grid behind the drawing */
+.project-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(var(--accent-rgb) / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.project-art svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  overflow: visible;
+}
+
+.art-line,
+.art-line-2,
+.art-dim,
+.art-dash {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.art-line {
+  stroke: var(--accent);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px rgb(var(--accent-rgb) / 0.7));
+}
+
+.art-line-2 {
+  stroke: var(--accent-2);
+  stroke-width: 3;
+  filter: drop-shadow(0 0 4px rgb(var(--accent-2-rgb) / 0.8));
+}
+
+.art-thick {
+  stroke-width: 6;
+}
+
+.art-dim {
+  stroke: rgb(var(--fg-rgb) / 0.3);
+  stroke-width: 2;
+}
+
+.art-dash {
+  stroke: rgb(var(--accent-rgb) / 0.5);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+
+.art-fill {
+  fill: rgb(var(--accent-rgb) / 0.12);
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.art-fill-2 {
+  fill: rgb(var(--accent-2-rgb) / 0.22);
+  stroke: var(--accent-2);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.art-solid {
+  fill: var(--accent);
+}
+
+.art-solid-2 {
+  fill: var(--accent-2);
+}
+
+.art-win {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0.45;
+  filter: drop-shadow(0 0 8px var(--accent));
+}
+
+.art-text {
+  fill: rgb(var(--fg-rgb) / 0.75);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.art-text-dark {
+  fill: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Typing-indicator dots: pulse dim ↔ bright, one after another */
+.art-blink {
+  animation: artTyping 1.2s ease-in-out infinite;
+}
+
+.art-blink.is-d2 {
+  animation-delay: 0.2s;
+}
+
+.art-blink.is-d3 {
+  animation-delay: 0.4s;
+}
+
+@keyframes artTyping {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .mission-preview::after {

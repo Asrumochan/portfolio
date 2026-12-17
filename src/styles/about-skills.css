@@ -33,20 +33,6 @@
   color: var(--fg);
 }
 
-/* Editorial drop cap in italic serif with the accent gradient */
-.about-lead::first-letter {
-  float: left;
-  margin: 0.06em 0.14em 0 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 4.4em;
-  line-height: 0.78;
-  background: var(--grad-text);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .about-lead strong {
   font-weight: 600;
   color: var(--accent);
@@ -441,17 +427,6 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dim);
-}
-
-/* Italic serif index letter (A, B, C…) */
-.skill-panel-letter {
-  margin-left: auto;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 2.6rem;
-  line-height: 0.8;
-  color: var(--tone);
-  opacity: 0.85;
 }
 
 .skill-list {

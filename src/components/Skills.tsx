@@ -120,10 +120,6 @@ const ringLayout = [
 const primaryCategories = skillCategories.slice(0, 2);
 const secondaryCategories = skillCategories.slice(2);
 
-/* Editorial index letter per category: A, B, C… */
-const letterFor = (category: SkillCategory) =>
-  String.fromCharCode(65 + Math.max(0, skillCategories.indexOf(category)));
-
 function SkillPanel({ category }: { category: SkillCategory }) {
   const meta = categoryMeta[category.title] ?? fallbackMeta;
   const CategoryIcon = meta.icon;
@@ -149,9 +145,6 @@ function SkillPanel({ category }: { category: SkillCategory }) {
             )}
           </span>
         </div>
-        <span className="skill-panel-letter" aria-hidden="true">
-          {letterFor(category)}
-        </span>
       </header>
 
       <ul className="skill-list">

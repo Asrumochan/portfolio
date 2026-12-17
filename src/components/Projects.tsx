@@ -7,6 +7,7 @@ import type { Project } from "../constants/portfolioData";
 import { easeOut } from "../animations/variants";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { cn } from "../utils/cn";
+import ProjectVisual from "./ProjectArt";
 import SectionHeading from "./ui/SectionHeading";
 
 type Category = Project["category"];
@@ -128,13 +129,7 @@ function Projects() {
                 </p>
                 <h3 className="mission-title">{project.title}</h3>
                 <p className="mission-desc">{project.description}</p>
-                <img
-                  className="mission-thumb"
-                  src={project.image}
-                  alt={`${project.title} preview`}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <ProjectVisual project={project} className="mission-thumb" />
               </div>
 
               <div className="mission-actions">
@@ -176,15 +171,16 @@ function Projects() {
         >
           <AnimatePresence>
             {preview ? (
-              <motion.img
+              <motion.div
                 key={preview.title}
-                src={preview.image}
-                alt=""
+                className="mission-preview-visual"
                 initial={{ opacity: 0, scale: 1.08 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.35, ease: easeOut }}
-              />
+              >
+                <ProjectVisual project={preview} />
+              </motion.div>
             ) : null}
           </AnimatePresence>
           <span className="mission-preview-label">

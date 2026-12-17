@@ -70,7 +70,7 @@ function About() {
 
           <div className="about-body">
             <p className="about-cmd">
-              <span>&gt;</span>cat mission.txt
+              <span>&gt;</span>mission
             </p>
             <p className="about-lead">
               Full stack developer with <strong>{profile.years} years of experience</strong> delivering
@@ -110,7 +110,7 @@ function About() {
             </dl>
 
             <p className="about-cmd">
-              <span>&gt;</span>modules --loaded
+              <span>&gt;</span>modules
             </p>
             <ul className="module-chips">
               {highlights.map((item) => (

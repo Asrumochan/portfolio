@@ -6,12 +6,18 @@ export type SkillCategory = {
   learning?: boolean;
 };
 
+/** Built-in themed illustrations, drawn in components/ProjectArt.tsx */
+export type ProjectArtKey = "tictactoe" | "rps" | "gamehub" | "gym" | "ecommerce" | "aichat";
+
 export type Project = {
   title: string;
   category: "fullstack" | "frontend" | "ai";
   description: string;
   tech: string[];
-  image: string;
+  /** Optional screenshot URL (used only when no `art` is set) */
+  image?: string;
+  /** Built-in illustration that matches the project */
+  art?: ProjectArtKey;
   github: string;
   demo: string;
 };
@@ -104,8 +110,7 @@ export const projects: Project[] = [
     description:
       "Classic 3x3 strategy game with clean UI, turn tracking, and winner detection.",
     tech: ["JavaScript", "HTML", "CSS"],
-    image:
-      "https://images.unsplash.com/photo-1632501641765-e568d28b0015?auto=format&fit=crop&w=1200&q=80",
+    art: "tictactoe",
     github: "https://github.com/Asrumochan/tictactoe",
     demo: "https://tictactoe-mu-ruddy.vercel.app/",
   },
@@ -115,8 +120,7 @@ export const projects: Project[] = [
     description:
       "Interactive hand game with instant results, score updates, and smooth gameplay.",
     tech: ["JavaScript", "HTML", "CSS"],
-    image:
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80",
+    art: "rps",
     github: "https://github.com/Asrumochan/rock_paper_scissors",
     demo: "https://rock-paper-scissors-olive-five.vercel.app/",
   },
@@ -126,8 +130,7 @@ export const projects: Project[] = [
     description:
       "A centralized arcade-style hub that brings multiple mini-games into one React app.",
     tech: ["React", "Vite", "JavaScript"],
-    image:
-      "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=80",
+    art: "gamehub",
     github: "https://github.com/Asrumochan/game-hub",
     demo: "https://asrumochan.github.io/game-hub/",
   },
@@ -137,8 +140,7 @@ export const projects: Project[] = [
     description:
       "Modern fitness website with responsive sections, smooth navigation, and clean branding.",
     tech: ["HTML", "CSS", "JavaScript", "Bootstrap"],
-    image:
-      "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=80",
+    art: "gym",
     github: "https://github.com/Asrumochan/BS_NAVBAR",
     demo: "https://bs-navbar.vercel.app/",
   },
@@ -148,8 +150,7 @@ export const projects: Project[] = [
     description:
       "Responsive commerce experience with product discovery and smooth checkout.",
     tech: ["React", "TypeScript", "REST API"],
-    image:
-      "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1200&q=80",
+    art: "ecommerce",
     github: "https://github.com/",
     demo: "https://asrumochan.github.io/E-commerce/",
   },
@@ -159,8 +160,7 @@ export const projects: Project[] = [
     description:
       "Context-aware chat UI with token streaming and conversation persistence.",
     tech: ["React", "Node.js", "OpenAI API"],
-    image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+    art: "aichat",
     github: "https://github.com/",
     demo: "https://example.com",
   },
