@@ -28,9 +28,23 @@
 
 .about-lead {
   margin: 0 0 1.6rem;
-  font-size: 1.1rem;
-  line-height: 1.85;
+  font-size: 1.2rem;
+  line-height: 1.75;
   color: var(--fg);
+}
+
+/* Editorial drop cap in italic serif with the accent gradient */
+.about-lead::first-letter {
+  float: left;
+  margin: 0.06em 0.14em 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 4.4em;
+  line-height: 0.78;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .about-lead strong {
@@ -160,17 +174,26 @@
   animation: spin 3s linear infinite;
 }
 
+/* Big serif numerals with a small superscript unit, e.g. 04 + */
 .stat-value {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(2.3rem, 1.6rem + 2.2vw, 3.3rem);
-  line-height: 1;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(3rem, 2rem + 3vw, 4.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
   background: var(--grad-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+.stat-value sup {
+  margin-left: 0.05em;
+  font-family: var(--font-mono);
+  font-size: 0.32em;
+  vertical-align: super;
 }
 
 .stat-label {
@@ -259,7 +282,7 @@
 }
 
 .orbit-core span {
-  font-family: var(--font-display);
+  font-family: var(--font-tech);
   font-weight: 900;
   font-size: 0.6rem;
   letter-spacing: 0.25em;
@@ -397,23 +420,38 @@
   color: var(--tone);
 }
 
+.skill-panel-titles {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
 .skill-panel-head h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
   color: var(--fg);
 }
 
 .skill-panel-count {
-  margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dim);
+}
+
+/* Italic serif index letter (A, B, C…) */
+.skill-panel-letter {
+  margin-left: auto;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.6rem;
+  line-height: 0.8;
+  color: var(--tone);
+  opacity: 0.85;
 }
 
 .skill-list {

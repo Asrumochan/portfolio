@@ -3,10 +3,9 @@ import { motion } from "framer-motion";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
 import resumePdf from "../assets/ASRUMOCHAN_PARIDA.pdf";
 import { profile, projects } from "../constants/portfolioData";
-import { fadeUp, stagger } from "../animations/variants";
+import { easeOut, fadeUp, stagger } from "../animations/variants";
 import { useScramble } from "../hooks/useScramble";
 import { useTypewriter } from "../hooks/useTypewriter";
-import { cn } from "../utils/cn";
 import Button from "./ui/Button";
 import HoloPortrait from "./HoloPortrait";
 
@@ -15,20 +14,22 @@ function splitName(value: string): [string, string] {
   return space === -1 ? [value, ""] : [value.slice(0, space), value.slice(space + 1)];
 }
 
+const titleCase = (value: string) => value.toLowerCase().replace(/\b\w/g, (letter) => letter.toUpperCase());
+
 const [firstName, lastName] = splitName(profile.name);
 const yearsValue = profile.years.replace(/\D/g, "");
 const yearsSuffix = profile.years.replace(/\d/g, "");
+const EDITION = new Date().getFullYear();
 
 type NameLineProps = {
   text: string;
   live: string;
-  accent?: boolean;
 };
 
-/** One line of the hero name: decrypting text + RGB-split glitch layers. */
-function NameLine({ text, live, accent = false }: NameLineProps) {
+/** Sci-fi line of the hero name: decrypting text + RGB-split glitch layers. */
+function NameLine({ text, live }: NameLineProps) {
   return (
-    <span className={cn("hero-name-line glitch", accent && "is-accent")} data-text={text} aria-hidden="true">
+    <span className="hero-name-line glitch" data-text={text} aria-hidden="true">
       <span className="scramble">
         <span className="scramble-ghost">{text}</span>
         <span className="scramble-live">{live}</span>
@@ -38,8 +39,7 @@ function NameLine({ text, live, accent = false }: NameLineProps) {
 }
 
 function Hero() {
-  const { output, replay } = useScramble(profile.name, { delay: 450, duration: 1400 });
-  const [liveFirst, liveLast] = splitName(output);
+  const { output: liveFirst, replay } = useScramble(firstName, { delay: 450, duration: 1200 });
   const { typed } = useTypewriter(profile.subtitle, { speed: 22, delay: 1300 });
 
   const handleNameHover = (event: PointerEvent<HTMLHeadingElement>) => {
@@ -53,6 +53,17 @@ function Hero() {
       <div className="hero-floor" aria-hidden="true">
         <div className="hero-floor-grid" />
       </div>
+
+      <motion.div
+        className="hero-masthead"
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.25, duration: 0.9, ease: easeOut }}
+      >
+        <span>Portfolio · Edition {EDITION}</span>
+        <span className="hide-sm">{profile.role}</span>
+        <span>Based in India · {profile.location}-ready</span>
+      </motion.div>
 
       <div className="hero-inner">
         <motion.div className="hero-copy" variants={stagger(0.12, 0.3)} initial="hidden" animate="show">
@@ -71,7 +82,12 @@ function Hero() {
           <motion.h1 className="hero-name" variants={fadeUp} onPointerEnter={handleNameHover}>
             <span className="sr-only">{profile.name}</span>
             <NameLine text={firstName} live={liveFirst} />
-            {lastName ? <NameLine text={lastName} live={liveLast} accent /> : null}
+            {lastName ? (
+              <span className="hero-name-serif" aria-hidden="true">
+                {titleCase(lastName)}
+                <span className="hero-name-beam" />
+              </span>
+            ) : null}
           </motion.h1>
 
           <motion.p className="hero-role" variants={fadeUp}>

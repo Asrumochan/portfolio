@@ -2,24 +2,22 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 import { AnimatePresence, motion } from "framer-motion";
-import type { IconType } from "react-icons";
 import {
   FiAlertTriangle,
   FiArrowUpRight,
   FiCheck,
   FiCheckCircle,
   FiCopy,
-  FiGithub,
-  FiLinkedin,
+  FiDownload,
   FiLoader,
-  FiMail,
-  FiPhone,
   FiSend,
 } from "react-icons/fi";
+import resumePdf from "../assets/ASRUMOCHAN_PARIDA.pdf";
 import { profile } from "../constants/portfolioData";
-import { fadeUp } from "../animations/variants";
+import { easeOut, fadeUp } from "../animations/variants";
 import { cn } from "../utils/cn";
 import Button from "./ui/Button";
+import IstTime from "./ui/IstTime";
 import SectionHeading from "./ui/SectionHeading";
 import HoloGlobe from "./HoloGlobe";
 
@@ -40,22 +38,6 @@ const statusLabels: Record<Status, string> = {
   success: "Delivered",
   error: "Signal lost",
 };
-
-type Channel = {
-  label: string;
-  value: string;
-  href: string;
-  icon: IconType;
-  external?: boolean;
-  copyable?: boolean;
-};
-
-const channels: Channel[] = [
-  { label: "Email", value: profile.email, href: `mailto:${profile.email}`, icon: FiMail, copyable: true },
-  { label: "LinkedIn", value: "Connect on LinkedIn", href: profile.linkedin, icon: FiLinkedin, external: true },
-  { label: "GitHub", value: `@${profile.githubUsername}`, href: profile.github, icon: FiGithub, external: true },
-  { label: "Mobile", value: profile.mobile, href: `tel:${profile.mobile}`, icon: FiPhone },
-];
 
 function Contact() {
   const [status, setStatus] = useState<Status>("idle");
@@ -186,61 +168,80 @@ function Contact() {
       <SectionHeading
         index="05"
         kicker="Open Channel"
-        title="Get in"
-        accent="Touch"
+        title="Have a product that"
+        accent="needs to launch?"
         subtitle="Have a project in mind or want to collaborate? Let's connect."
-        align="center"
       />
+
+      {/* Big email line with copy button and a hand-drawn underline */}
+      <motion.div
+        className="contact-hero"
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.5 }}
+      >
+        <div className="contact-email-row">
+          <a className="contact-email" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
+          <button
+            type="button"
+            className={cn("copy-pill", copied && "is-copied")}
+            onClick={copyEmail}
+            aria-label={copied ? "Email copied" : "Copy email address"}
+          >
+            {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
+            {copied ? "Copied" : "Copy"}
+          </button>
+        </div>
+
+        <svg className="contact-squiggle" viewBox="0 0 320 22" aria-hidden="true">
+          <motion.path
+            d="M3 15 C 45 4, 80 20, 122 11 S 196 3, 238 13 S 300 17, 317 7"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, delay: 0.3, ease: easeOut }}
+          />
+        </svg>
+
+        <ul className="contact-links">
+          <li>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn <FiArrowUpRight aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              GitHub <FiArrowUpRight aria-hidden="true" />
+            </a>
+          </li>
+          <li>
+            <a href={`tel:${profile.mobile}`}>{profile.mobile}</a>
+          </li>
+          <li>
+            <a href={resumePdf} download="Asrumochan_Parida_CV.pdf">
+              Résumé (PDF) <FiDownload aria-hidden="true" />
+            </a>
+          </li>
+        </ul>
+      </motion.div>
 
       <div className="contact-grid">
         <motion.aside
-          className="hud-panel hud-corners contact-channels"
+          className="hud-panel hud-corners contact-uplink"
           variants={fadeUp}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.2 }}
         >
           <div className="panel-bar">
-            <span className="panel-bar-title">COMM://channels</span>
+            <span className="panel-bar-title">COMM://uplink</span>
             <span className="panel-bar-status">
               <span className="led" /> Signal open
             </span>
           </div>
-
-          <ul className="channel-list">
-            {channels.map((channel) => {
-              const Icon = channel.icon;
-              return (
-                <li className="channel-row" key={channel.label}>
-                  <a
-                    className="channel"
-                    href={channel.href}
-                    {...(channel.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                  >
-                    <span className="channel-icon" aria-hidden="true">
-                      <Icon />
-                    </span>
-                    <span className="channel-text">
-                      <span className="channel-label">{channel.label}</span>
-                      <span className="channel-value">{channel.value}</span>
-                    </span>
-                    <FiArrowUpRight className="channel-arrow" aria-hidden="true" />
-                  </a>
-                  {channel.copyable ? (
-                    <button
-                      type="button"
-                      className={cn("channel-copy", copied && "is-copied")}
-                      onClick={copyEmail}
-                      aria-label={copied ? "Email copied" : "Copy email address"}
-                      title={copied ? "Copied!" : "Copy email"}
-                    >
-                      {copied ? <FiCheck /> : <FiCopy />}
-                    </button>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
 
           <div className="contact-globe">
             <HoloGlobe />
@@ -248,6 +249,23 @@ function Contact() {
               <span>Remote-ready</span> Collaborating across time zones
             </p>
           </div>
+
+          <dl className="contact-facts">
+            <div>
+              <dt>Base</dt>
+              <dd>India · {profile.location}</dd>
+            </div>
+            <div>
+              <dt>Local time</dt>
+              <dd>
+                <IstTime /> IST
+              </dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd className="is-live">Open to collaboration</dd>
+            </div>
+          </dl>
         </motion.aside>
 
         <motion.form

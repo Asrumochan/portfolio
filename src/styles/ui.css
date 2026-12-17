@@ -313,18 +313,38 @@
   font-weight: 600;
 }
 
+/* Sentence headline: sans words + an italic serif accent phrase */
 .sec-title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.9rem, 1.2rem + 2.8vw, 3.5rem);
-  line-height: 1.1;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-weight: 500;
+  font-size: clamp(2rem, 1.1rem + 3.4vw, 4.1rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   color: var(--heading);
+  text-wrap: balance;
 }
 
-.sec-title .accent .scramble-live {
+/* Each word slides up from behind its own mask */
+.sec-title .word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.sec-title .word-inner {
+  display: inline-block;
+}
+
+.sec-title .is-accent .word-inner {
+  padding-right: 0.08em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1em;
+  letter-spacing: -0.01em;
   background: var(--grad-text-loop);
   background-size: 200% 100%;
   -webkit-background-clip: text;

@@ -40,8 +40,8 @@ function Footer() {
           <p className="footer-copy">
             <FaRegCopyright aria-hidden="true" /> {YEAR} Asrumochan Parida. All Rights Reserved.
           </p>
-          <p className="footer-sys">
-            <span className="led" /> All systems nominal
+          <p className="footer-colophon">
+            <span className="led" /> Set in Space Grotesk, Instrument Serif &amp; Orbitron · Hand-built in React
           </p>
           <a className="footer-totop" href="#home">
             Back to top <FiArrowUp aria-hidden="true" />

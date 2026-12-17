@@ -49,9 +49,8 @@ function About() {
       <SectionHeading
         index="01"
         kicker="Identity"
-        title="About"
-        accent="Me"
-        subtitle="The human behind the terminal — what I build, how I work, and the stack I fly with."
+        title="The developer"
+        accent="behind the console."
       />
 
       <div className="about-grid">
@@ -139,7 +138,8 @@ function About() {
                   <Icon />
                 </span>
                 <p className="stat-value">
-                  <CountUp to={stat.value} suffix={stat.suffix} />
+                  <CountUp to={stat.value} />
+                  {stat.suffix ? <sup>{stat.suffix}</sup> : null}
                 </p>
                 <p className="stat-label">{stat.label}</p>
               </motion.div>

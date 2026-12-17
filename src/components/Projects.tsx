@@ -1,12 +1,13 @@
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import type { PointerEvent } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { projects } from "../constants/portfolioData";
 import type { Project } from "../constants/portfolioData";
 import { easeOut } from "../animations/variants";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { cn } from "../utils/cn";
 import SectionHeading from "./ui/SectionHeading";
-import TiltCard from "./ui/TiltCard";
 
 type Category = Project["category"];
 type Filter = "all" | Category;
@@ -33,25 +34,41 @@ const filters: { id: Filter; label: string; count: number }[] = [
 
 const archive = projects.map((project, index) => ({
   ...project,
-  code: `PRJ_${String(index + 1).padStart(2, "0")}`,
+  number: String(index + 1).padStart(2, "0"),
 }));
+
+type ArchiveProject = (typeof archive)[number];
+
+const previewSpring = { stiffness: 260, damping: 28, mass: 0.6 };
 
 function Projects() {
   const [filter, setFilter] = useState<Filter>("all");
+  const [preview, setPreview] = useState<ArchiveProject | null>(null);
+  const finePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
+
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const previewX = useSpring(pointerX, previewSpring);
+  const previewY = useSpring(pointerY, previewSpring);
 
   const visible = useMemo(
     () => (filter === "all" ? archive : archive.filter((project) => project.category === filter)),
     [filter],
   );
 
+  const trackPointer = (event: PointerEvent<HTMLOListElement>) => {
+    pointerX.set(event.clientX);
+    pointerY.set(event.clientY);
+  };
+
   return (
     <section id="projects" className="section">
       <SectionHeading
         index="03"
         kicker="Mission Archive"
-        title="Featured"
-        accent="Projects"
-        subtitle="Selected builds from the archive — games, storefronts and AI experiments. Hover a card to scan it."
+        title="Selected missions,"
+        accent="built & shipped."
+        subtitle="Games, storefronts and AI experiments. Hover a mission to preview it."
       />
 
       <div className="proj-filters" role="tablist" aria-label="Filter projects by category">
@@ -80,61 +97,101 @@ function Projects() {
         })}
       </div>
 
-      <motion.ul className="proj-grid" layout>
+      <ol
+        className="mission-list"
+        onPointerMove={finePointer ? trackPointer : undefined}
+        onPointerLeave={() => setPreview(null)}
+      >
         <AnimatePresence mode="popLayout">
           {visible.map((project, index) => (
             <motion.li
               key={project.title}
-              className="proj-cell"
+              className={cn("mission-row", index % 2 === 1 && "is-offset")}
               layout
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.92 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.6,
-                delay: (index % 3) * 0.08,
-                ease: easeOut,
-                layout: { duration: 0.45, ease: easeOut },
-              }}
+              exit={{ opacity: 0, x: -30 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, ease: easeOut, layout: { duration: 0.45, ease: easeOut } }}
+              onPointerEnter={finePointer ? () => setPreview(project) : undefined}
             >
-              <TiltCard className="hud-panel hud-corners proj-card">
-                <div className="proj-media">
-                  <img
-                    src={project.image}
-                    alt={`${project.title} preview`}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="proj-scanbar" aria-hidden="true" />
-                  <span className="proj-id">{project.code}</span>
-                  <span className="proj-cat">{categoryLabels[project.category]}</span>
-                </div>
+              <span className="mission-num" aria-hidden="true">
+                {project.number}
+              </span>
 
-                <div className="proj-body">
-                  <h3 className="proj-title">{project.title}</h3>
-                  <p className="proj-desc">{project.description}</p>
-                  <ul className="proj-tags" aria-label="Tech stack">
-                    {project.tech.map((stack) => (
-                      <li key={stack}>{stack}</li>
-                    ))}
-                  </ul>
-                  <div className="proj-actions">
-                    <a className="proj-link" href={project.demo} target="_blank" rel="noreferrer">
-                      Live demo <FiArrowUpRight aria-hidden="true" />
-                    </a>
-                    <a className="proj-link is-alt" href={project.github} target="_blank" rel="noreferrer">
-                      <FiGithub aria-hidden="true" /> Source
-                    </a>
-                  </div>
-                </div>
+              <div className="mission-main">
+                <p className="mission-meta">
+                  <span className="mission-cat">{categoryLabels[project.category]}</span>
+                  {project.tech.map((stack) => (
+                    <span key={stack}>{stack}</span>
+                  ))}
+                </p>
+                <h3 className="mission-title">{project.title}</h3>
+                <p className="mission-desc">{project.description}</p>
+                <img
+                  className="mission-thumb"
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
 
-                <span className="proj-glare" aria-hidden="true" />
-              </TiltCard>
+              <div className="mission-actions">
+                <a
+                  className="mission-link is-primary"
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Live demo of ${project.title}`}
+                >
+                  Live <FiArrowUpRight aria-hidden="true" />
+                </a>
+                <a
+                  className="mission-link"
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Source code of ${project.title}`}
+                >
+                  <FiGithub aria-hidden="true" /> Code
+                </a>
+              </div>
+
+              <span className="mission-beam" aria-hidden="true" />
             </motion.li>
           ))}
         </AnimatePresence>
-      </motion.ul>
+      </ol>
+
+      {/* Holographic preview that follows the cursor (mouse users only) */}
+      {finePointer ? (
+        <motion.div
+          className="mission-preview"
+          style={{ x: previewX, y: previewY }}
+          initial={false}
+          animate={{ opacity: preview ? 1 : 0, scale: preview ? 1 : 0.85 }}
+          transition={{ duration: 0.25, ease: easeOut }}
+          aria-hidden="true"
+        >
+          <AnimatePresence>
+            {preview ? (
+              <motion.img
+                key={preview.title}
+                src={preview.image}
+                alt=""
+                initial={{ opacity: 0, scale: 1.08 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.35, ease: easeOut }}
+              />
+            ) : null}
+          </AnimatePresence>
+          <span className="mission-preview-label">
+            {preview ? `PRJ_${preview.number} // preview` : ""}
+          </span>
+        </motion.div>
+      ) : null}
     </section>
   );
 }

@@ -95,7 +95,26 @@ function HoloPortrait() {
         <span className="holo-tag holo-tag--loc" aria-hidden="true">
           <FiMapPin /> {profile.location}
         </span>
+
+        {/* Rotating circular stamp */}
+        <div className="holo-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <path id="holo-badge-path" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
+            </defs>
+            <text>
+              <textPath href="#holo-badge-path" textLength={286} lengthAdjust="spacing">
+                OPEN TO COLLABORATION • REMOTE READY • FULL STACK •
+              </textPath>
+            </text>
+          </svg>
+          <span className="holo-badge-core">✦</span>
+        </div>
       </motion.div>
+
+      <p className="holo-caption" aria-hidden="true">
+        fig. 01 — the engineer, mid-deploy
+      </p>
     </motion.div>
   );
 }

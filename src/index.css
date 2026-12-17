@@ -56,8 +56,11 @@
   --grad-text-loop: linear-gradient(100deg, var(--accent), var(--accent-2), var(--accent));
   --grad-beam: linear-gradient(100deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
 
-  --font-display: "Orbitron", "Exo 2", system-ui, sans-serif;
-  --font-body: "Exo 2", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Type: headlines & body (sans), italic accents (serif), sci-fi details, HUD labels */
+  --font-display: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-tech: "Orbitron", "Space Grotesk", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
 
   --container: min(1180px, 92vw);

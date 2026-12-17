@@ -1,20 +1,27 @@
 import { useRef } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { FaGraduationCap } from "react-icons/fa";
-import { FiBriefcase, FiCalendar } from "react-icons/fi";
 import { experience } from "../constants/portfolioData";
-import { scaleIn, slideIn } from "../animations/variants";
+import { fadeUp, stagger } from "../animations/variants";
 import { cn } from "../utils/cn";
 import SectionHeading from "./ui/SectionHeading";
 
-const fromLeft = slideIn("left");
-const fromRight = slideIn("right");
+const work = experience.filter((item) => item.kind === "work");
+const education = experience.filter((item) => item.kind === "education");
+
+/* If every role is at one company, show it once as a header */
+const organisations = [...new Set(work.map((item) => item.org))];
+const singleOrg = organisations.length === 1 ? organisations[0] : null;
+const firstStart = work.length ? work[work.length - 1].period.split(/\s[–-]\s/)[0] : "";
+
+const numberWords = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+const roleCount = numberWords[work.length] ?? String(work.length);
+const headline = `${roleCount} ${work.length === 1 ? "role" : "roles"},`;
 
 function Experience() {
-  const logRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: logRef, offset: ["start 75%", "end 60%"] });
+  const careerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: careerRef, offset: ["start 75%", "end 60%"] });
   const fill = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 });
-  const headTop = useTransform(fill, (value) => `${value * 100}%`);
 
   return (
     <section id="experience" className="section">
@@ -23,57 +30,86 @@ function Experience() {
       <SectionHeading
         index="04"
         kicker="Flight Log"
-        title="Career"
-        accent="Trajectory"
+        title={headline}
+        accent="one steady climb."
         subtitle="A snapshot of my journey building scalable products across teams and domains."
       />
 
-      <div className="log" ref={logRef}>
-        <div className="log-rail" aria-hidden="true">
-          <motion.div className="log-rail-fill" style={{ scaleY: fill }} />
-          <motion.div className="log-rail-head" style={{ top: headTop }} />
+      {singleOrg ? (
+        <motion.div
+          className="career-org"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.6 }}
+        >
+          <p className="career-org-name">{singleOrg}</p>
+          <p className="career-org-meta">
+            {work.length} {work.length === 1 ? "role" : "roles"}
+            {firstStart ? ` · since ${firstStart}` : ""}
+          </p>
+        </motion.div>
+      ) : null}
+
+      <div className="career" ref={careerRef}>
+        <div className="career-rail" aria-hidden="true">
+          <motion.div className="career-rail-fill" style={{ scaleY: fill }} />
         </div>
 
-        <ol className="log-list">
-          {experience.map((item, index) => {
-            const isLeft = index % 2 === 0;
-            const isEducation = item.kind === "education";
+        <ol className="career-list">
+          {work.map((item) => {
             const isCurrent = item.period.includes("Present");
-            const Icon = isEducation ? FaGraduationCap : FiBriefcase;
-
             return (
               <motion.li
                 key={`${item.period}-${item.role}`}
-                className={cn("log-entry", isLeft ? "is-left" : "is-right")}
+                className="career-item"
+                variants={stagger(0.08)}
                 initial="hidden"
                 whileInView="show"
-                viewport={{ once: true, amount: 0.35 }}
+                viewport={{ once: true, amount: 0.4 }}
               >
-                <motion.div className={cn("log-node", isEducation && "is-edu")} variants={scaleIn} aria-hidden="true">
-                  <Icon />
+                <span className={cn("career-node", isCurrent && "is-current")} aria-hidden="true" />
+                <motion.p className="career-date" variants={fadeUp}>
+                  {item.period}
+                </motion.p>
+                <motion.div className="career-body" variants={fadeUp}>
+                  <h3 className="career-role">
+                    {item.role}
+                    {isCurrent ? (
+                      <span className="career-now">
+                        <span className="led is-alt" /> Now
+                      </span>
+                    ) : null}
+                  </h3>
+                  {singleOrg ? null : <p className="career-org-inline">{item.org}</p>}
+                  <p className="career-desc">{item.description}</p>
                 </motion.div>
-
-                <motion.article className="hud-panel hud-corners log-card" variants={isLeft ? fromLeft : fromRight}>
-                  <header className="log-meta">
-                    <span className="log-id">LOG_{String(index + 1).padStart(2, "0")}</span>
-                    <span className="log-date">
-                      <FiCalendar aria-hidden="true" /> {item.period}
-                    </span>
-                  </header>
-                  <h3 className="log-role">{item.role}</h3>
-                  <p className="log-org">{item.org}</p>
-                  <p className="log-desc">{item.description}</p>
-                  {isCurrent ? (
-                    <span className="log-live">
-                      <span className="led is-alt" /> Current mission
-                    </span>
-                  ) : null}
-                </motion.article>
               </motion.li>
             );
           })}
         </ol>
       </div>
+
+      {education.map((item) => (
+        <motion.article
+          key={`${item.period}-${item.role}`}
+          className="hud-panel hud-corners career-edu"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.4 }}
+        >
+          <span className="career-edu-icon" aria-hidden="true">
+            <FaGraduationCap />
+          </span>
+          <div>
+            <p className="career-edu-kicker">Education · {item.period}</p>
+            <h3 className="career-edu-title">{item.role}</h3>
+            <p className="career-edu-org">{item.org}</p>
+            <p className="career-edu-desc">{item.description}</p>
+          </div>
+        </motion.article>
+      ))}
     </section>
   );
 }

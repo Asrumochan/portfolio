@@ -2,130 +2,138 @@
    Contact — open channel
    ========================================================= */
 
+.contact-hero {
+  margin-bottom: clamp(2.6rem, 5vw, 4rem);
+}
+
+.contact-email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+}
+
+/* Email set large in italic serif; gradient on hover */
+.contact-email {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 0.6rem + 4.2vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  color: var(--fg);
+  transition: color 0.3s ease;
+}
+
+.contact-email:hover {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.copy-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(var(--surface-rgb) / 0.6);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.copy-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.copy-pill.is-copied {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* Hand-drawn underline that draws itself */
+.contact-squiggle {
+  display: block;
+  width: min(320px, 60%);
+  height: auto;
+  margin: 0.4rem 0 1.4rem;
+  overflow: visible;
+}
+
+.contact-squiggle path {
+  fill: none;
+  stroke: var(--accent-2);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgb(var(--accent-2-rgb) / 0.7));
+}
+
+.contact-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2.2rem;
+}
+
+.contact-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-bottom: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+.contact-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+  transition: background 0.3s ease;
+}
+
+.contact-links a:hover {
+  color: var(--accent);
+}
+
+.contact-links a:hover::after {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: 1.5rem;
   align-items: stretch;
 }
 
-.contact-channels {
+/* Uplink panel: globe + quick facts */
+.contact-uplink {
   display: flex;
   flex-direction: column;
-}
-
-.channel-list {
-  list-style: none;
-  margin: 0;
-  padding: 0.6rem;
-  display: grid;
-  gap: 0.2rem;
-}
-
-.channel-row {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.channel {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.8rem 0.75rem;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease;
-}
-
-.channel:hover {
-  border-color: var(--line-strong);
-  background: rgb(var(--accent-rgb) / 0.06);
-}
-
-.channel-icon {
-  flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  font-size: 1.05rem;
-  color: var(--bg);
-  background: var(--accent);
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  transition: background 0.2s ease;
-}
-
-.channel:hover .channel-icon {
-  background: var(--accent-2);
-  color: var(--fg);
-}
-
-.channel-text {
-  min-width: 0;
-  display: grid;
-}
-
-.channel-label {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--dim);
-}
-
-.channel-value {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 500;
-  color: var(--fg);
-}
-
-.channel-arrow {
-  flex-shrink: 0;
-  margin-left: auto;
-  color: var(--dim);
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.channel:hover .channel-arrow {
-  color: var(--accent);
-  transform: translate(2px, -2px);
-}
-
-.channel-copy {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: rgb(var(--surface-rgb) / 0.6);
-  color: var(--muted);
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    background 0.2s ease;
-}
-
-.channel-copy:hover {
-  color: var(--accent);
-  border-color: var(--line-strong);
-}
-
-.channel-copy.is-copied {
-  color: var(--bg);
-  background: var(--accent);
-  border-color: var(--accent);
 }
 
 .contact-globe {
@@ -135,14 +143,12 @@
   align-items: center;
   justify-content: center;
   gap: 0.9rem;
-  margin: 0.4rem 0.9rem 0;
-  padding: 1.4rem 0.5rem 1.5rem;
-  border-top: 1px dashed var(--line);
+  padding: 1.8rem 0.5rem 1.4rem;
 }
 
 .globe {
   position: relative;
-  width: min(230px, 70%);
+  width: min(250px, 72%);
   aspect-ratio: 1;
 }
 
@@ -177,6 +183,40 @@
 }
 
 .contact-globe-caption span {
+  color: var(--accent);
+}
+
+.contact-facts {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px dashed var(--line);
+}
+
+.contact-facts div {
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.contact-facts div + div {
+  border-left: 1px dashed var(--line);
+}
+
+.contact-facts dt {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.contact-facts dd {
+  margin: 0.3rem 0 0;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+.contact-facts dd.is-live {
   color: var(--accent);
 }
 
@@ -249,7 +289,7 @@
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: rgb(var(--fg-rgb) / 0.36);
+  color: rgb(var(--fg-rgb) / 0.4);
 }
 
 .field input:focus,
@@ -346,9 +386,11 @@
 
 .footer-tagline {
   margin: 0;
-  max-width: 420px;
-  font-size: 0.95rem;
-  line-height: 1.7;
+  max-width: 440px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.4;
   color: var(--muted);
 }
 
@@ -363,7 +405,7 @@
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
-  border-radius: 3px;
+  border-radius: 50%;
   background: rgb(var(--surface-rgb) / 0.6);
   color: var(--muted);
   transition:
@@ -391,14 +433,14 @@
   padding-top: 1.4rem;
   border-top: 1px dashed var(--line);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--dim);
 }
 
 .footer-copy,
-.footer-sys {
+.footer-colophon {
   margin: 0;
   display: inline-flex;
   align-items: center;
@@ -470,8 +512,14 @@
 }
 
 @media (max-width: 560px) {
-  .form-row {
+  .form-row,
+  .contact-facts {
     grid-template-columns: 1fr;
+  }
+
+  .contact-facts div + div {
+    border-left: 0;
+    border-top: 1px dashed var(--line);
   }
 
   .form-body {

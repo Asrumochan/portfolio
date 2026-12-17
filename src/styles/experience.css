@@ -1,238 +1,264 @@
 /* =========================================================
-   Experience — flight log timeline
+   Experience — editorial career log with a glowing rail
    ========================================================= */
 
-.log {
+.career-org {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 1.4rem;
+  margin-bottom: 0.6rem;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.career-org-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2.4rem, 1.4rem + 3vw, 4rem);
+  line-height: 1;
+  color: var(--fg);
+}
+
+.career-org-meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.career {
+  --date-col: 190px;
+  --rail-col: 52px;
   position: relative;
 }
 
-.log-rail {
+.career-rail {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
+  top: 2.2rem;
+  bottom: 2.2rem;
+  left: calc(var(--date-col) + var(--rail-col) / 2 - 1px);
   width: 2px;
-  margin-left: -1px;
   background: var(--line);
 }
 
-.log-rail-fill {
+.career-rail-fill {
   position: absolute;
   inset: 0;
   transform-origin: top;
-  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  background: linear-gradient(180deg, var(--accent), var(--accent-2), var(--accent-3));
   box-shadow: 0 0 12px rgb(var(--accent-rgb) / 0.6);
 }
 
-.log-rail-head {
-  position: absolute;
-  left: 50%;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  border-radius: 50%;
-  background: var(--fg);
-  box-shadow:
-    0 0 0 4px rgb(var(--accent-rgb) / 0.25),
-    0 0 20px var(--accent),
-    0 0 40px var(--accent);
-}
-
-.log-list {
+.career-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 2.2rem;
 }
 
-.log-entry {
+.career-item {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: var(--date-col) var(--rail-col) minmax(0, 1fr);
+  padding: clamp(1.5rem, 3vw, 2.2rem) 0;
+  border-bottom: 1px dashed var(--line);
 }
 
-.log-entry .log-card {
-  grid-row: 1;
+.career-item:last-child {
+  border-bottom: 0;
 }
 
-.log-entry.is-left .log-card {
+.career-date {
   grid-column: 1;
+  grid-row: 1;
+  margin: 0.45rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
 }
 
-.log-entry.is-right .log-card {
-  grid-column: 3;
-}
-
-.log-node {
+.career-node {
   position: relative;
   z-index: 1;
   grid-column: 2;
   grid-row: 1;
   justify-self: center;
-  width: 46px;
-  height: 46px;
-  margin-top: 1.3rem;
-  display: grid;
-  place-items: center;
-  font-size: 1.05rem;
-  color: var(--accent);
-}
-
-.log-node::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform: rotate(45deg);
-  border: 1px solid var(--accent);
+  width: 14px;
+  height: 14px;
+  margin-top: 0.6rem;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
   background: var(--bg);
   box-shadow:
-    0 0 18px rgb(var(--accent-rgb) / 0.4),
-    inset 0 0 10px rgb(var(--accent-rgb) / 0.25);
+    0 0 0 4px rgb(var(--accent-rgb) / 0.12),
+    0 0 16px rgb(var(--accent-rgb) / 0.5);
+  transition: transform 0.3s var(--ease-out);
 }
 
-.log-node.is-edu {
-  color: var(--fg);
+.career-node.is-current {
+  background: var(--accent);
+  animation: nodePulse 2.2s ease-out infinite;
 }
 
-.log-node.is-edu::before {
-  border-color: var(--accent-2);
-  background: rgb(var(--accent-2-rgb) / 0.25);
-  box-shadow:
-    0 0 18px rgb(var(--accent-2-rgb) / 0.55),
-    inset 0 0 10px rgb(var(--accent-2-rgb) / 0.35);
+.career-item:hover .career-node {
+  transform: scale(1.3);
 }
 
-.log-node svg {
-  position: relative;
+.career-body {
+  grid-column: 3;
+  grid-row: 1;
 }
 
-.log-card {
-  padding: 1.3rem 1.4rem 1.4rem;
-}
-
-/* Connector from card to node */
-.log-card::after {
-  content: "";
-  position: absolute;
-  top: 2.75rem;
-  width: 30px;
-  height: 1px;
-  pointer-events: none;
-}
-
-.log-entry.is-left .log-card::after {
-  left: 100%;
-  background: linear-gradient(90deg, var(--line), var(--accent));
-}
-
-.log-entry.is-right .log-card::after {
-  right: 100%;
-  background: linear-gradient(270deg, var(--line), var(--accent));
-}
-
-.log-meta {
+.career-role {
+  margin: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-  margin-bottom: 0.85rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.log-id {
-  padding: 0.15rem 0.45rem;
-  background: var(--accent);
-  color: var(--bg);
-  font-weight: 600;
-}
-
-.log-date {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--muted);
-}
-
-.log-role {
-  margin: 0;
+  gap: 0.6rem 1rem;
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.12rem;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 1rem + 1.3vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--fg);
+  transition: color 0.3s ease;
 }
 
-.log-org {
-  margin: 0.3rem 0 0.75rem;
-  font-weight: 600;
+.career-item:hover .career-role {
   color: var(--accent);
 }
 
-.log-desc {
-  margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.75;
-  color: var(--muted);
-}
-
-.log-live {
+.career-now {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid rgb(var(--accent-2-rgb) / 0.65);
-  background: rgb(var(--accent-2-rgb) / 0.16);
+  gap: 0.45rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid rgb(var(--accent-2-rgb) / 0.6);
+  border-radius: 999px;
+  background: rgb(var(--accent-2-rgb) / 0.14);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.6rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--fg);
 }
 
+.career-org-inline {
+  margin: 0.3rem 0 0;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.career-desc {
+  margin: 0.75rem 0 0;
+  max-width: 68ch;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* Education card */
+.career-edu {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  max-width: 660px;
+  margin: 2.4rem 0 0 auto;
+  padding: 1.4rem 1.5rem;
+}
+
+.career-edu-icon {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgb(var(--accent-2-rgb) / 0.5);
+  background: rgb(var(--accent-3-rgb) / 0.35);
+  font-size: 1.15rem;
+  color: var(--fg);
+}
+
+.career-edu-kicker {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.career-edu-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--fg);
+}
+
+.career-edu-org {
+  margin: 0.25rem 0 0;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.career-edu-desc {
+  margin: 0.5rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+@keyframes nodePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0.55), 0 0 16px rgb(var(--accent-rgb) / 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgb(var(--accent-rgb) / 0), 0 0 16px rgb(var(--accent-rgb) / 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0), 0 0 16px rgb(var(--accent-rgb) / 0.5);
+  }
+}
+
 @media (max-width: 760px) {
-  .log-rail {
-    left: 23px;
+  .career {
+    --rail-col: 30px;
   }
 
-  .log-list {
-    gap: 1.4rem;
+  .career-rail {
+    left: calc(var(--rail-col) / 2 - 1px);
   }
 
-  .log-entry {
-    grid-template-columns: 46px minmax(0, 1fr);
-    column-gap: 1.1rem;
+  .career-item {
+    grid-template-columns: var(--rail-col) minmax(0, 1fr);
+    column-gap: 0.9rem;
+    padding: 1.4rem 0;
   }
 
-  .log-entry.is-left .log-card,
-  .log-entry.is-right .log-card {
-    grid-column: 2;
-  }
-
-  .log-node {
+  .career-node {
     grid-column: 1;
-    width: 38px;
-    height: 38px;
-    margin-top: 1.1rem;
-    font-size: 0.9rem;
+    grid-row: 1 / span 2;
+    margin-top: 0.15rem;
   }
 
-  .log-entry.is-left .log-card::after,
-  .log-entry.is-right .log-card::after {
-    left: auto;
-    right: 100%;
-    width: 1.1rem;
-    top: 2.3rem;
-    background: linear-gradient(270deg, var(--line), var(--accent));
+  .career-date {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 0 0.45rem;
   }
 
-  .log-card {
-    padding: 1.1rem 1.1rem 1.2rem;
+  .career-body {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .career-edu {
+    margin-left: 0;
   }
 }

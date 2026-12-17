@@ -120,6 +120,10 @@ const ringLayout = [
 const primaryCategories = skillCategories.slice(0, 2);
 const secondaryCategories = skillCategories.slice(2);
 
+/* Editorial index letter per category: A, B, C… */
+const letterFor = (category: SkillCategory) =>
+  String.fromCharCode(65 + Math.max(0, skillCategories.indexOf(category)));
+
 function SkillPanel({ category }: { category: SkillCategory }) {
   const meta = categoryMeta[category.title] ?? fallbackMeta;
   const CategoryIcon = meta.icon;
@@ -133,15 +137,20 @@ function SkillPanel({ category }: { category: SkillCategory }) {
         <span className="skill-panel-icon" aria-hidden="true">
           <CategoryIcon />
         </span>
-        <h3>{category.title}</h3>
-        <span className="skill-panel-count">
-          {category.learning ? (
-            <>
-              <span className="led" /> In training
-            </>
-          ) : (
-            `${String(category.items.length).padStart(2, "0")} modules`
-          )}
+        <div className="skill-panel-titles">
+          <h3>{category.title}</h3>
+          <span className="skill-panel-count">
+            {category.learning ? (
+              <>
+                <span className="led" /> In training
+              </>
+            ) : (
+              `${String(category.items.length).padStart(2, "0")} modules`
+            )}
+          </span>
+        </div>
+        <span className="skill-panel-letter" aria-hidden="true">
+          {letterFor(category)}
         </span>
       </header>
 
@@ -174,8 +183,8 @@ function Skills() {
       <SectionHeading
         index="02"
         kicker="Tech Arsenal"
-        title="Skills &"
-        accent="Stack"
+        title="A full-stack arsenal,"
+        accent="tuned for production."
         subtitle="From React and Next.js front-ends to Node.js, GraphQL and PostgreSQL back-ends — tested with Jest and shipped on AWS with Docker and CI/CD."
       />
 

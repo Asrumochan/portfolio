@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { navLinks } from "../constants/portfolioData";
+import { FiArrowUpRight } from "react-icons/fi";
+import { navLinks, profile } from "../constants/portfolioData";
 import { useActiveSection } from "../hooks/useActiveSection";
-import { useNow } from "../hooks/useClock";
 import { easeOut, fadeUp, stagger } from "../animations/variants";
 import { cn } from "../utils/cn";
 import BrandMark from "./ui/BrandMark";
+import IstTime from "./ui/IstTime";
 
 const links = navLinks.map((label, index) => ({
   label,
@@ -14,19 +15,6 @@ const links = navLinks.map((label, index) => ({
 }));
 
 const sectionIds = ["home", ...links.map((link) => link.id)];
-
-const istFormatter = new Intl.DateTimeFormat("en-GB", {
-  timeZone: "Asia/Kolkata",
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  hourCycle: "h23",
-});
-
-function IstTime() {
-  const now = useNow();
-  return <>{istFormatter.format(now)}</>;
-}
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
@@ -109,6 +97,10 @@ function Navbar() {
               );
             })}
           </nav>
+
+          <a className="nav-pill" href={profile.github} target="_blank" rel="noreferrer">
+            GitHub <FiArrowUpRight aria-hidden="true" />
+          </a>
 
           <span className="nav-hud">
             <span className="led" />
