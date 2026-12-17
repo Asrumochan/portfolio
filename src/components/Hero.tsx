@@ -118,8 +118,10 @@ function Hero() {
               <small>Projects built</small>
             </li>
             <li>
-              <b>MERN</b>
-              <small>Core stack</small>
+              <b>
+                MERN<span>+</span>
+              </b>
+              <small>Next.js · PostgreSQL · AWS</small>
             </li>
           </motion.ul>
         </motion.div>

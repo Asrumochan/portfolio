@@ -1,12 +1,26 @@
 import { motion } from "framer-motion";
 import type { IconType } from "react-icons";
 import { FiActivity, FiBriefcase, FiCheck, FiCpu, FiLayers } from "react-icons/fi";
-import { experience, profile, projects, skillCategories } from "../constants/portfolioData";
+import { coreStackOrbit, experience, profile, projects, skillCategories } from "../constants/portfolioData";
 import { fadeUp, stagger } from "../animations/variants";
+import { parseSkill, uniqueSkillNames } from "../utils/skills";
 import CountUp from "./ui/CountUp";
 import SectionHeading from "./ui/SectionHeading";
 
-const highlights = ["React", "Node", "Express", "MongoDB", "REST API", "JavaScript", "TypeScript"];
+/* Chips = the two inner rings of the Skills orbit (frontend + backend core) */
+const highlights = coreStackOrbit.slice(0, 2).flat();
+
+const skillNamesIn = (title: string) =>
+  (skillCategories.find((category) => category.title === title)?.items ?? []).map(
+    (item) => parseSkill(item).name,
+  );
+
+const cloudStack = skillNamesIn("Cloud & DevOps").slice(0, 4).join(" · ");
+const learningStack = skillCategories
+  .filter((category) => category.learning)
+  .flatMap((category) => category.items.map((item) => parseSkill(item).name))
+  .join(" · ");
+const techSkillCount = uniqueSkillNames(skillCategories.filter((category) => !category.learning)).length;
 
 type Stat = { value: number; suffix: string; label: string; icon: IconType };
 
@@ -18,12 +32,7 @@ const stats: Stat[] = [
     icon: FiActivity,
   },
   { value: projects.length, suffix: "", label: "Projects Built", icon: FiLayers },
-  {
-    value: skillCategories.reduce((total, category) => total + category.items.length, 0),
-    suffix: "+",
-    label: "Technologies",
-    icon: FiCpu,
-  },
+  { value: techSkillCount, suffix: "", label: "Tech Skills", icon: FiCpu },
   {
     value: experience.filter((item) => item.kind === "work").length,
     suffix: "",
@@ -77,8 +86,20 @@ function About() {
               </div>
               <div>
                 <dt>Core stack</dt>
-                <dd>MERN · TypeScript</dd>
+                <dd>MERN · Next.js · PostgreSQL</dd>
               </div>
+              {cloudStack ? (
+                <div>
+                  <dt>Cloud &amp; DevOps</dt>
+                  <dd>{cloudStack}</dd>
+                </div>
+              ) : null}
+              {learningStack ? (
+                <div>
+                  <dt>Currently learning</dt>
+                  <dd>{learningStack}</dd>
+                </div>
+              ) : null}
               <div>
                 <dt>Base</dt>
                 <dd>{profile.location}</dd>

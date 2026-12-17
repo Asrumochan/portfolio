@@ -13,7 +13,7 @@ function HomePage() {
     <>
       <Seo
         title="Full Stack Developer Portfolio"
-        description="Premium portfolio of Asrumochan Parida, a remote-ready full stack developer specializing in React, Node.js, Express, and MongoDB."
+        description="Premium portfolio of Asrumochan Parida, a remote-ready full stack developer specializing in React, Next.js, TypeScript, Node.js, GraphQL, PostgreSQL, MongoDB and AWS."
       />
       <Hero />
       <TechTicker />

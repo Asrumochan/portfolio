@@ -1,6 +1,9 @@
 export type SkillCategory = {
   title: string;
+  /** Text in brackets is shown as a small note, e.g. "JavaScript (ES6+)". */
   items: string[];
+  /** Skills you're still learning — shown with an "in training" style. */
+  learning?: boolean;
 };
 
 export type Project = {
@@ -33,21 +36,65 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Frontend",
     items: [
-      "React",
-      "JavaScript",
+      "React.js",
+      "Next.js",
+      "JavaScript (ES6+)",
       "TypeScript",
+      "Redux",
+      "Context API",
+      "HTML5",
+      "CSS3",
+      "SCSS",
       "Tailwind CSS",
-      "Responsive Design",
     ],
   },
   {
     title: "Backend",
-    items: ["Node.js", "Express", "MongoDB", "JWT", "REST APIs"],
+    items: [
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "GraphQL",
+      "JWT Authentication",
+      "WebSockets",
+      "Cron Jobs",
+    ],
+  },
+  {
+    title: "Databases",
+    items: ["PostgreSQL", "SQL", "MongoDB"],
+  },
+  {
+    title: "Programming",
+    items: ["JavaScript", "TypeScript", "Python (Foundational Knowledge)"],
+  },
+  {
+    title: "Testing",
+    items: ["Jest", "React Testing Library", "Unit Testing", "Debugging"],
+  },
+  {
+    title: "Cloud & DevOps",
+    items: ["AWS", "Docker", "CI/CD", "Linux", "Microsoft Azure Fundamentals"],
   },
   {
     title: "Tools",
-    items: ["Git", "GitHub", "Docker", "VS Code", "Postman"],
+    items: ["Git", "GitHub", "Agile Development", "Webpack Module Federation"],
   },
+  {
+    title: "Currently Learning",
+    items: ["Python", "FastAPI"],
+    learning: true,
+  },
+];
+
+/**
+ * Core stack shown on the animated orbit in the Skills section,
+ * from the inner ring to the outer ring (short labels work best here).
+ */
+export const coreStackOrbit: string[][] = [
+  ["React.js", "Next.js", "JavaScript", "TypeScript", "Redux", "Tailwind CSS"],
+  ["Node.js", "Express.js", "GraphQL", "PostgreSQL", "MongoDB", "JWT"],
+  ["AWS", "Azure", "Docker", "Linux", "Git", "Jest", "Webpack"],
 ];
 
 export const projects: Project[] = [
@@ -182,7 +229,7 @@ export const profile = {
   name: "ASRUMOCHAN PARIDA",
   role: "Full Stack Developer",
   subtitle:
-    "Building scalable web applications with React, Node.js, Express, and MongoDB for global teams. I focus on clean architecture, performance, and user-first product delivery.",
+    "Building scalable web applications with React, Next.js, Node.js, GraphQL, PostgreSQL and MongoDB, shipped on AWS for global teams. I focus on clean architecture, performance, and user-first product delivery.",
   years: "4+",
   email: "asrumochanparida99@gmail.com",
   linkedin: "https://www.linkedin.com/in/asrumochan-parida-9975361a5/",

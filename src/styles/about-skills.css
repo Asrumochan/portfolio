@@ -456,6 +456,71 @@
   box-shadow: 0 0 22px -8px var(--tone);
 }
 
+/* Skill name with an optional bracketed note underneath, e.g. ES6+ */
+.skill-name {
+  display: grid;
+  line-height: 1.3;
+}
+
+.skill-name small {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* Second row: remaining categories in a responsive grid */
+.skills-secondary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+/* "Currently learning" panel */
+.skill-panel.is-learning {
+  border-style: dashed;
+  background:
+    repeating-linear-gradient(-45deg, rgb(var(--accent-2-rgb) / 0.06) 0 10px, transparent 10px 20px),
+    var(--panel);
+}
+
+.skill-panel.is-learning .skill-panel-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--accent);
+}
+
+.skill-progress {
+  position: relative;
+  display: block;
+  height: 4px;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(var(--accent-2-rgb) / 0.2);
+}
+
+.skill-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  animation: trainingScan 2.4s ease-in-out infinite;
+}
+
+@keyframes trainingScan {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+
 @keyframes orbBreath {
   0%,
   100% {
