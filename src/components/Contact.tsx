@@ -14,7 +14,7 @@ import {
 } from "react-icons/fi";
 import resumePdf from "../assets/ASRUMOCHAN_PARIDA.pdf";
 import { profile } from "../constants/portfolioData";
-import { easeOut, fadeUp } from "../animations/variants";
+import { fadeUp } from "../animations/variants";
 import { cn } from "../utils/cn";
 import Button from "./ui/Button";
 import IstTime from "./ui/IstTime";
@@ -173,7 +173,7 @@ function Contact() {
         subtitle="Have a project in mind or want to collaborate? Let's connect."
       />
 
-      {/* Big email line with copy button and a hand-drawn underline */}
+      {/* Big email line with copy button, then quick links */}
       <motion.div
         className="contact-hero"
         variants={fadeUp}
@@ -195,16 +195,6 @@ function Contact() {
             {copied ? "Copied" : "Copy"}
           </button>
         </div>
-
-        <svg className="contact-squiggle" viewBox="0 0 320 22" aria-hidden="true">
-          <motion.path
-            d="M3 15 C 45 4, 80 20, 122 11 S 196 3, 238 13 S 300 17, 317 7"
-            initial={{ pathLength: 0 }}
-            whileInView={{ pathLength: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, delay: 0.3, ease: easeOut }}
-          />
-        </svg>
 
         <ul className="contact-links">
           <li>

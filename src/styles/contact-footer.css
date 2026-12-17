@@ -11,6 +11,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.8rem 1.2rem;
+  margin-bottom: 1.8rem;
 }
 
 /* Email set large in italic serif; gradient on hover */
@@ -61,23 +62,6 @@
   border-color: var(--accent);
   background: var(--accent);
   color: var(--bg);
-}
-
-/* Hand-drawn underline that draws itself */
-.contact-squiggle {
-  display: block;
-  width: min(320px, 60%);
-  height: auto;
-  margin: 0.4rem 0 1.4rem;
-  overflow: visible;
-}
-
-.contact-squiggle path {
-  fill: none;
-  stroke: var(--accent-2);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 6px rgb(var(--accent-2-rgb) / 0.7));
 }
 
 .contact-links {
