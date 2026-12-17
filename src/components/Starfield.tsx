@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { colors, withAlpha } from "../constants/colors";
 
 type Star = {
   x: number;
@@ -12,41 +13,36 @@ type Star = {
 
 type Meteor = { x: number; y: number; vx: number; vy: number; life: number };
 
-/* Palette: Eggshell / Sunflower Gold / Intense Cherry */
-const STAR_COLORS = [
-  { color: "rgb(224, 224, 206)", weight: 0.72 },
-  { color: "rgb(242, 175, 41)", weight: 0.18 },
-  { color: "rgb(173, 52, 62)", weight: 0.1 },
-];
+type ColorChoice = { color: string; weight: number };
 
 const CRUISE_SPEED = 0.0006;
 const WARP_SPEED = 0.026;
 const STREAK_THRESHOLD = 0.003;
 
-function pickColor() {
+function pickColor(choices: ColorChoice[]) {
   let roll = Math.random();
-  for (const entry of STAR_COLORS) {
+  for (const entry of choices) {
     roll -= entry.weight;
     if (roll <= 0) {
       return entry.color;
     }
   }
-  return STAR_COLORS[0].color;
+  return choices[0].color;
 }
 
-function spawn(star: Star, anywhere: boolean) {
+function spawn(star: Star, anywhere: boolean, choices: ColorChoice[]) {
   star.x = Math.random() * 2 - 1;
   star.y = Math.random() * 2 - 1;
   star.z = anywhere ? Math.random() * 0.95 + 0.05 : 1;
   star.pz = star.z;
-  star.color = pickColor();
+  star.color = pickColor(choices);
   star.size = Math.random() * 1.1 + 0.35;
   star.phase = Math.random() * Math.PI * 2;
 }
 
-function createStar(): Star {
-  const star: Star = { x: 0, y: 0, z: 1, pz: 1, color: STAR_COLORS[0].color, size: 1, phase: 0 };
-  spawn(star, true);
+function createStar(choices: ColorChoice[]): Star {
+  const star: Star = { x: 0, y: 0, z: 1, pz: 1, color: choices[0].color, size: 1, phase: 0 };
+  spawn(star, true, choices);
   return star;
 }
 
@@ -71,6 +67,13 @@ function Starfield({ warp = false }: StarfieldProps) {
     }
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Star tints from the theme (src/constants/colors.ts)
+    const starColors: ColorChoice[] = [
+      { color: colors.fg, weight: 0.62 },
+      { color: colors.accent2, weight: 0.24 },
+      { color: colors.accent3, weight: 0.14 },
+    ];
 
     let width = 0;
     let height = 0;
@@ -100,7 +103,7 @@ function Starfield({ warp = false }: StarfieldProps) {
         star.z -= speed * dt;
 
         if (star.z <= 0.02) {
-          spawn(star, false);
+          spawn(star, false, starColors);
           continue;
         }
 
@@ -108,7 +111,7 @@ function Starfield({ warp = false }: StarfieldProps) {
         const sy = cy + (star.y / star.z) * scale;
 
         if (sx < -60 || sx > width + 60 || sy < -60 || sy > height + 60) {
-          spawn(star, false);
+          spawn(star, false, starColors);
           continue;
         }
 
@@ -138,7 +141,7 @@ function Starfield({ warp = false }: StarfieldProps) {
         }
       }
 
-      // Occasional gold shooting star
+      // Occasional shooting star in the accent colour
       if (!reduceMotion && !warpRef.current && !meteor && now > nextMeteor) {
         const direction = Math.random() < 0.5 ? -1 : 1;
         meteor = {
@@ -159,8 +162,8 @@ function Starfield({ warp = false }: StarfieldProps) {
         const tailX = meteor.x - meteor.vx * 14;
         const tailY = meteor.y - meteor.vy * 14;
         const gradient = ctx.createLinearGradient(meteor.x, meteor.y, tailX, tailY);
-        gradient.addColorStop(0, `rgba(242, 175, 41, ${Math.max(0, meteor.life)})`);
-        gradient.addColorStop(1, "rgba(242, 175, 41, 0)");
+        gradient.addColorStop(0, withAlpha(colors.accent, Math.max(0, meteor.life)));
+        gradient.addColorStop(1, withAlpha(colors.accent, 0));
 
         ctx.globalAlpha = 1;
         ctx.strokeStyle = gradient;
@@ -187,7 +190,7 @@ function Starfield({ warp = false }: StarfieldProps) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const count = Math.max(140, Math.min(520, Math.round((width * height) / 3400)));
-      stars = Array.from({ length: count }, createStar);
+      stars = Array.from({ length: count }, () => createStar(starColors));
 
       if (reduceMotion) {
         draw(performance.now(), 0);

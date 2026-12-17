@@ -1,12 +1,7 @@
 import { useEffect, useRef } from "react";
+import { colors, withAlpha } from "../constants/colors";
 
 type Point = { x: number; y: number; z: number };
-
-/* Palette */
-const GOLD = "#f2af29";
-const CHERRY = "#ad343e";
-const EGGSHELL = "#e0e0ce";
-const IRON = "#474747";
 
 const POINT_COUNT = 420;
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
@@ -50,6 +45,12 @@ function HoloGlobe() {
     }
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Colours from the theme (src/constants/colors.ts)
+    const fgColor = colors.fg;
+    const accentColor = colors.accent;
+    const accent2Color = colors.accent2;
+
     let size = 0;
     let angle = 0.6;
     let frame = 0;
@@ -66,9 +67,9 @@ function HoloGlobe() {
 
       // Atmosphere halo
       const halo = ctx.createRadialGradient(c, c, r * 0.7, c, c, r * 1.25);
-      halo.addColorStop(0, "rgba(242, 175, 41, 0)");
-      halo.addColorStop(0.7, "rgba(242, 175, 41, 0.1)");
-      halo.addColorStop(1, "rgba(173, 52, 62, 0)");
+      halo.addColorStop(0, withAlpha(colors.accent, 0));
+      halo.addColorStop(0.7, withAlpha(colors.accent, 0.1));
+      halo.addColorStop(1, withAlpha(colors.accent3, 0));
       ctx.globalAlpha = 1;
       ctx.fillStyle = halo;
       ctx.beginPath();
@@ -81,12 +82,12 @@ function HoloGlobe() {
         const front = q.z >= 0;
         const dot = front ? 1.6 : 1.1;
         ctx.globalAlpha = front ? 0.3 + q.z * 0.65 : 0.1 + (1 + q.z) * 0.12;
-        ctx.fillStyle = front ? EGGSHELL : IRON;
+        ctx.fillStyle = front ? fgColor : accent2Color;
         ctx.fillRect(c + q.x * r - dot / 2, c + q.y * r - dot / 2, dot, dot);
       }
 
       // Network arcs between neighbouring hubs (front hemisphere only)
-      ctx.strokeStyle = GOLD;
+      ctx.strokeStyle = accentColor;
       ctx.lineWidth = 1;
       for (let i = 0; i < HUBS.length; i += 1) {
         const a = HUBS[i];
@@ -119,13 +120,13 @@ function HoloGlobe() {
         const hy = c + q.y * r;
 
         ctx.globalAlpha = 1;
-        ctx.fillStyle = GOLD;
+        ctx.fillStyle = accentColor;
         ctx.beginPath();
         ctx.arc(hx, hy, 2.4, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.globalAlpha = (1 - pulse) * q.z;
-        ctx.strokeStyle = CHERRY;
+        ctx.strokeStyle = accent2Color;
         ctx.lineWidth = 1.2;
         ctx.beginPath();
         ctx.arc(hx, hy, 3 + pulse * 12, 0, Math.PI * 2);
@@ -136,7 +137,7 @@ function HoloGlobe() {
       const orbitA = r * 1.18;
       const orbitB = r * 0.36;
       ctx.globalAlpha = 0.5;
-      ctx.strokeStyle = GOLD;
+      ctx.strokeStyle = accentColor;
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.ellipse(c, c, orbitA, orbitB, ORBIT_ANGLE, 0, Math.PI * 2);
@@ -146,7 +147,7 @@ function HoloGlobe() {
       const ex = orbitA * Math.cos(t);
       const ey = orbitB * Math.sin(t);
       ctx.globalAlpha = 1;
-      ctx.fillStyle = EGGSHELL;
+      ctx.fillStyle = fgColor;
       ctx.beginPath();
       ctx.arc(
         c + ex * Math.cos(ORBIT_ANGLE) - ey * Math.sin(ORBIT_ANGLE),

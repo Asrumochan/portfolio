@@ -9,15 +9,21 @@
 @import "./styles/contact-footer.css";
 
 /* =========================================================
-   TACTICAL//HUD — design tokens
-   Palette (coolors.co/ad343e-474747-f2af29-000000-e0e0ce):
-     Intense Cherry  #AD343E
-     Iron Grey       #474747
-     Sunflower Gold  #F2AF29
-     Black           #000000
-     Eggshell        #E0E0CE
-   Every colour in the app is one of these five, or one of them
-   with transparency / mixed with another palette colour.
+   HOLO//HUD — design tokens
+
+   COLOURS LIVE IN ONE PLACE: src/constants/colors.ts
+   At startup, applyThemeColors() (main.tsx) sets these CSS variables
+   on <html> from that file — edit colors.ts, not this stylesheet:
+
+     --fg        --fg-rgb         text & headings
+     --accent    --accent-rgb     main highlight
+     --accent-2  --accent-2-rgb   secondary highlight
+     --accent-3  --accent-3-rgb   deep highlight
+     --surface   --surface-rgb    panels
+     --bg        --bg-rgb         page background
+
+   Use the "-rgb" versions for transparency: rgb(var(--accent-rgb) / 0.3)
+   Everything below is derived from those variables.
    ========================================================= */
 
 @property --angle {
@@ -27,38 +33,28 @@
 }
 
 :root {
-  /* Core palette */
-  --cherry: #ad343e;
-  --iron: #474747;
-  --gold: #f2af29;
-  --black: #000000;
-  --eggshell: #e0e0ce;
+  /* accent-3 lifted toward fg — keeps deep-accent icons readable on the dark bg */
+  --accent-3-lift: color-mix(in srgb, var(--accent-3) 60%, var(--fg));
 
-  /* RGB channels — use as rgb(var(--gold-rgb) / 0.3) */
-  --cherry-rgb: 173 52 62;
-  --iron-rgb: 71 71 71;
-  --gold-rgb: 242 175 41;
-  --black-rgb: 0 0 0;
-  --eggshell-rgb: 224 224 206;
+  /* Text (all AA on the background) */
+  --text: var(--fg);
+  --heading: var(--fg);
+  --muted: rgb(var(--fg-rgb) / 0.76);
+  --dim: rgb(var(--fg-rgb) / 0.6);
 
-  /* Text (eggshell at different strengths — all AA on black) */
-  --text: var(--eggshell);
-  --heading: var(--eggshell);
-  --muted: rgb(var(--eggshell-rgb) / 0.72);
-  --dim: rgb(var(--eggshell-rgb) / 0.56);
-
-  /* Surfaces & lines (iron grey over black) */
-  --panel: linear-gradient(160deg, rgb(var(--iron-rgb) / 0.26), rgb(var(--black-rgb) / 0.82) 70%);
-  --panel-solid: rgb(var(--black-rgb) / 0.9);
-  --line: rgb(var(--iron-rgb) / 0.85);
-  --line-soft: rgb(var(--iron-rgb) / 0.5);
-  --line-strong: rgb(var(--gold-rgb) / 0.55);
+  /* Surfaces & lines */
+  --panel: linear-gradient(160deg, rgb(var(--surface-rgb) / 0.72), rgb(var(--bg-rgb) / 0.88) 70%);
+  --panel-solid: rgb(var(--bg-rgb) / 0.92);
+  --line: rgb(var(--accent-2-rgb) / 0.3);
+  --line-soft: rgb(var(--accent-2-rgb) / 0.16);
+  --line-strong: rgb(var(--accent-rgb) / 0.55);
 
   /* Glows & gradients */
-  --glow-gold: 0 0 22px rgb(var(--gold-rgb) / 0.35);
-  --glow-cherry: 0 0 26px rgb(var(--cherry-rgb) / 0.5);
-  --grad-heat: linear-gradient(100deg, var(--gold) 0%, var(--cherry) 100%);
-  --grad-heat-loop: linear-gradient(100deg, var(--gold), var(--cherry), var(--gold));
+  --glow-accent: 0 0 22px rgb(var(--accent-rgb) / 0.35);
+  --glow-accent-2: 0 0 26px rgb(var(--accent-2-rgb) / 0.5);
+  --grad-text: linear-gradient(100deg, var(--accent), var(--accent-2));
+  --grad-text-loop: linear-gradient(100deg, var(--accent), var(--accent-2), var(--accent));
+  --grad-beam: linear-gradient(100deg, var(--accent), var(--accent-2) 55%, var(--accent-3));
 
   --font-display: "Orbitron", "Exo 2", system-ui, sans-serif;
   --font-body: "Exo 2", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -81,9 +77,9 @@
 
 html {
   scroll-behavior: smooth;
-  background: var(--black);
+  background: var(--bg);
   color-scheme: dark;
-  scrollbar-color: rgb(var(--gold-rgb) / 0.6) var(--black);
+  scrollbar-color: rgb(var(--accent-2-rgb) / 0.8) var(--bg);
   scrollbar-width: thin;
 }
 
@@ -94,15 +90,15 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--text);
-  background: var(--black);
+  background: var(--bg);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background: var(--gold);
-  color: var(--black);
+  background: var(--accent);
+  color: var(--bg);
 }
 
 a {
@@ -123,7 +119,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -171,16 +167,16 @@ textarea {
   aspect-ratio: 1;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgb(var(--cherry-rgb) / 0.18), transparent 62%);
+  background: radial-gradient(circle, rgb(var(--accent-3-rgb) / 0.22), transparent 62%);
 }
 
-.section-glow.is-gold {
-  background: radial-gradient(circle, rgb(var(--gold-rgb) / 0.08), transparent 62%);
+.section-glow.is-accent {
+  background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.08), transparent 62%);
 }
 
 /* Industrial hazard stripes */
 .hazard {
-  background: repeating-linear-gradient(-45deg, var(--gold) 0 8px, var(--black) 8px 16px);
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 8px, var(--bg) 8px 16px);
 }
 
 /* =========================================================

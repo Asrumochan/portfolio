@@ -9,8 +9,8 @@
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 120% 70% at 50% -10%, rgb(var(--iron-rgb) / 0.35) 0%, transparent 60%),
-    var(--black);
+    radial-gradient(ellipse 120% 70% at 50% -10%, rgb(var(--surface-rgb) / 0.9) 0%, transparent 60%),
+    var(--bg);
 }
 
 .space-nebula span {
@@ -25,7 +25,7 @@
   height: 62vmax;
   left: -16vmax;
   top: -20vmax;
-  background: radial-gradient(circle, rgb(var(--cherry-rgb) / 0.32), transparent 64%);
+  background: radial-gradient(circle, rgb(var(--accent-3-rgb) / 0.42), transparent 64%);
 }
 
 .space-nebula span:nth-child(2) {
@@ -33,7 +33,7 @@
   height: 54vmax;
   right: -18vmax;
   top: 2vmax;
-  background: radial-gradient(circle, rgb(var(--gold-rgb) / 0.1), transparent 64%);
+  background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.1), transparent 64%);
   animation-duration: 38s;
   animation-delay: -9s;
 }
@@ -43,7 +43,7 @@
   height: 58vmax;
   left: 16vmax;
   bottom: -32vmax;
-  background: radial-gradient(circle, rgb(var(--cherry-rgb) / 0.2), transparent 64%);
+  background: radial-gradient(circle, rgb(var(--accent-2-rgb) / 0.24), transparent 64%);
   animation-duration: 44s;
   animation-delay: -18s;
 }
@@ -53,7 +53,7 @@
   height: 44vmax;
   left: 38%;
   top: 28%;
-  background: radial-gradient(circle, rgb(var(--iron-rgb) / 0.28), transparent 64%);
+  background: radial-gradient(circle, rgb(var(--surface-rgb) / 0.6), transparent 64%);
   animation-duration: 50s;
   animation-delay: -26s;
 }
@@ -62,8 +62,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgb(var(--gold-rgb) / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--gold-rgb) / 0.045) 1px, transparent 1px);
+    linear-gradient(rgb(var(--accent-rgb) / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.045) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 20%, transparent 78%);
   mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 20%, transparent 78%);
@@ -81,7 +81,7 @@
   inset: 0;
   background: repeating-linear-gradient(
     to bottom,
-    rgb(var(--eggshell-rgb) / 0.022) 0 1px,
+    rgb(var(--fg-rgb) / 0.022) 0 1px,
     transparent 1px 3px
   );
 }
@@ -97,7 +97,7 @@
 .space-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 55%, rgb(var(--black-rgb) / 0.75) 100%);
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(var(--bg-rgb) / 0.75) 100%);
 }
 
 /* =========================================================
@@ -133,8 +133,8 @@ html.has-reticle select {
   height: 6px;
   margin: -3px 0 0 -3px;
   border-radius: 50%;
-  background: var(--eggshell);
-  box-shadow: 0 0 8px var(--gold), 0 0 16px var(--gold);
+  background: var(--fg);
+  box-shadow: 0 0 8px var(--accent), 0 0 16px var(--accent);
 }
 
 .cursor-ring {
@@ -147,7 +147,7 @@ html.has-reticle select {
   position: relative;
   width: 100%;
   height: 100%;
-  border: 1px solid rgb(var(--gold-rgb) / 0.8);
+  border: 1px solid rgb(var(--accent-rgb) / 0.8);
   border-radius: 50%;
   transition:
     transform 0.3s var(--ease-out),
@@ -161,10 +161,10 @@ html.has-reticle select {
   position: absolute;
   inset: -8px;
   background:
-    linear-gradient(var(--gold), var(--gold)) top center / 1px 6px,
-    linear-gradient(var(--gold), var(--gold)) bottom center / 1px 6px,
-    linear-gradient(var(--gold), var(--gold)) left center / 6px 1px,
-    linear-gradient(var(--gold), var(--gold)) right center / 6px 1px;
+    linear-gradient(var(--accent), var(--accent)) top center / 1px 6px,
+    linear-gradient(var(--accent), var(--accent)) bottom center / 1px 6px,
+    linear-gradient(var(--accent), var(--accent)) left center / 6px 1px,
+    linear-gradient(var(--accent), var(--accent)) right center / 6px 1px;
   background-repeat: no-repeat;
   opacity: 0.85;
 }
@@ -172,13 +172,13 @@ html.has-reticle select {
 .cursor-ring.is-hover .cursor-ring-inner {
   transform: scale(1.55) rotate(45deg);
   border-radius: 28%;
-  border-color: var(--gold);
-  background-color: rgb(var(--gold-rgb) / 0.1);
+  border-color: var(--accent);
+  background-color: rgb(var(--accent-rgb) / 0.1);
 }
 
 .cursor-ring.is-down .cursor-ring-inner {
   transform: scale(0.72);
-  border-color: var(--cherry);
+  border-color: var(--accent-2);
 }
 
 .cursor-glow {
@@ -189,8 +189,8 @@ html.has-reticle select {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgb(var(--gold-rgb) / 0.07),
-    rgb(var(--cherry-rgb) / 0.06) 40%,
+    rgb(var(--accent-rgb) / 0.07),
+    rgb(var(--accent-2-rgb) / 0.06) 40%,
     transparent 70%
   );
 }
@@ -206,7 +206,7 @@ html.has-reticle select {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: radial-gradient(ellipse at center, rgb(var(--black-rgb) / 0.4), rgb(var(--black-rgb) / 0.94) 72%);
+  background: radial-gradient(ellipse at center, rgb(var(--bg-rgb) / 0.4), rgb(var(--bg-rgb) / 0.94) 72%);
 }
 
 .boot::before {
@@ -214,7 +214,7 @@ html.has-reticle select {
   position: absolute;
   inset: clamp(0.8rem, 2vw, 1.5rem);
   pointer-events: none;
-  --c: rgb(var(--gold-rgb) / 0.75);
+  --c: rgb(var(--accent-rgb) / 0.75);
   background:
     linear-gradient(var(--c), var(--c)) top left / 28px 1px,
     linear-gradient(var(--c), var(--c)) top left / 1px 28px,
@@ -250,31 +250,31 @@ html.has-reticle select {
 
 .boot-ring.r1 {
   inset: 0;
-  border: 1px dashed rgb(var(--gold-rgb) / 0.5);
+  border: 1px dashed rgb(var(--accent-rgb) / 0.5);
   animation: spin 9s linear infinite;
 }
 
 .boot-ring.r2 {
   inset: 12px;
   border: 2px solid transparent;
-  border-top-color: var(--gold);
-  border-right-color: rgb(var(--gold-rgb) / 0.35);
-  filter: drop-shadow(0 0 6px var(--gold));
+  border-top-color: var(--accent);
+  border-right-color: rgb(var(--accent-rgb) / 0.35);
+  filter: drop-shadow(0 0 6px var(--accent));
   animation: spin 1.5s linear infinite;
 }
 
 .boot-ring.r3 {
   inset: 26px;
   border: 2px solid transparent;
-  border-bottom-color: var(--cherry);
-  border-left-color: rgb(var(--cherry-rgb) / 0.45);
-  filter: drop-shadow(0 0 6px var(--cherry));
+  border-bottom-color: var(--accent-2);
+  border-left-color: rgb(var(--accent-2-rgb) / 0.45);
+  filter: drop-shadow(0 0 6px var(--accent-2));
   animation: spin 2.3s linear infinite reverse;
 }
 
 .boot-ring.r4 {
   inset: 40px;
-  background: radial-gradient(circle, rgb(var(--gold-rgb) / 0.2), transparent 70%);
+  background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.2), transparent 70%);
   animation: corePulse 1.8s ease-in-out infinite;
 }
 
@@ -283,15 +283,15 @@ html.has-reticle select {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 2rem;
-  color: var(--eggshell);
-  text-shadow: 0 0 16px rgb(var(--gold-rgb) / 0.6);
+  color: var(--fg);
+  text-shadow: 0 0 16px rgb(var(--accent-rgb) / 0.6);
   font-variant-numeric: tabular-nums;
 }
 
 .boot-pct small {
   margin-left: 2px;
   font-size: 0.9rem;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .boot-title {
@@ -301,11 +301,11 @@ html.has-reticle select {
   font-size: 0.95rem;
   letter-spacing: 0.32em;
   text-align: center;
-  color: var(--eggshell);
+  color: var(--fg);
 }
 
 .boot-title span {
-  color: var(--cherry);
+  color: var(--accent-2);
 }
 
 .boot-bar {
@@ -314,13 +314,13 @@ html.has-reticle select {
   height: 6px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: repeating-linear-gradient(-45deg, rgb(var(--iron-rgb) / 0.6) 0 6px, transparent 6px 12px);
+  background: repeating-linear-gradient(-45deg, rgb(var(--accent-2-rgb) / 0.25) 0 6px, transparent 6px 12px);
 }
 
 .boot-bar-fill {
   height: 100%;
-  background: var(--grad-heat);
-  box-shadow: 0 0 14px var(--gold);
+  background: var(--grad-beam);
+  box-shadow: 0 0 14px var(--accent);
 }
 
 .boot-log {
@@ -346,7 +346,7 @@ html.has-reticle select {
 
 .boot-line.is-active {
   opacity: 1;
-  color: var(--eggshell);
+  color: var(--fg);
 }
 
 .boot-line.is-done {
@@ -354,11 +354,11 @@ html.has-reticle select {
 }
 
 .boot-status {
-  color: var(--cherry);
+  color: var(--accent-2);
 }
 
 .boot-line.is-done .boot-status {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .boot-corner {
@@ -392,8 +392,8 @@ html.has-reticle select {
   z-index: 80;
   height: 2px;
   transform-origin: 0 50%;
-  background: var(--grad-heat);
-  box-shadow: 0 0 10px rgb(var(--gold-rgb) / 0.7);
+  background: var(--grad-beam);
+  box-shadow: 0 0 10px rgb(var(--accent-rgb) / 0.7);
   pointer-events: none;
 }
 
@@ -433,25 +433,25 @@ html.has-reticle select {
 
 @keyframes ledPulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(var(--gold-rgb) / 0.55), 0 0 10px var(--gold);
+    box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0.55), 0 0 10px var(--accent);
   }
   70% {
-    box-shadow: 0 0 0 8px rgb(var(--gold-rgb) / 0), 0 0 10px var(--gold);
+    box-shadow: 0 0 0 8px rgb(var(--accent-rgb) / 0), 0 0 10px var(--accent);
   }
   100% {
-    box-shadow: 0 0 0 0 rgb(var(--gold-rgb) / 0), 0 0 10px var(--gold);
+    box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 0), 0 0 10px var(--accent);
   }
 }
 
-@keyframes ledPulseCherry {
+@keyframes ledPulseAlt {
   0% {
-    box-shadow: 0 0 0 0 rgb(var(--cherry-rgb) / 0.6), 0 0 10px var(--cherry);
+    box-shadow: 0 0 0 0 rgb(var(--accent-2-rgb) / 0.6), 0 0 10px var(--accent-2);
   }
   70% {
-    box-shadow: 0 0 0 8px rgb(var(--cherry-rgb) / 0), 0 0 10px var(--cherry);
+    box-shadow: 0 0 0 8px rgb(var(--accent-2-rgb) / 0), 0 0 10px var(--accent-2);
   }
   100% {
-    box-shadow: 0 0 0 0 rgb(var(--cherry-rgb) / 0), 0 0 10px var(--cherry);
+    box-shadow: 0 0 0 0 rgb(var(--accent-2-rgb) / 0), 0 0 10px var(--accent-2);
   }
 }
 

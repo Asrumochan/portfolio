@@ -262,7 +262,7 @@ function Contact() {
           <div className="panel-bar">
             <span className="panel-bar-title">TX://transmission-console</span>
             <span className="panel-bar-status">
-              <span className={cn("led", status === "error" && "is-cherry")} />
+              <span className={cn("led", status === "error" && "is-alt")} />
               {statusLabels[status]}
             </span>
           </div>

@@ -46,7 +46,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 35%, rgb(var(--eggshell-rgb) / 0.6) 50%, transparent 65%);
+  background: linear-gradient(115deg, transparent 35%, rgb(var(--fg-rgb) / 0.6) 50%, transparent 65%);
   transform: translateX(-120%);
   transition: transform 0.75s var(--ease-out);
 }
@@ -87,14 +87,14 @@
 }
 
 .btn-primary {
-  color: var(--black);
+  color: var(--bg);
 }
 
 .btn-primary .btn-bg {
-  background: var(--gold);
+  background: var(--accent);
 }
 
-/* Cherry edge strip on the primary plate */
+/* Accent-2 edge strip on the primary plate */
 .btn-primary .btn-bg::before {
   content: "";
   position: absolute;
@@ -102,19 +102,19 @@
   right: 0;
   bottom: 0;
   width: 5px;
-  background: var(--cherry);
+  background: var(--accent-2);
 }
 
 .btn-primary:hover {
-  filter: drop-shadow(0 0 16px rgb(var(--gold-rgb) / 0.55));
+  filter: drop-shadow(0 0 16px rgb(var(--accent-rgb) / 0.55));
 }
 
 .btn-ghost {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .btn-ghost .btn-bg {
-  background: linear-gradient(100deg, var(--gold), var(--cherry));
+  background: linear-gradient(100deg, var(--accent), var(--accent-2));
 }
 
 /* Inner plate creates a crisp 1px angled border */
@@ -122,7 +122,7 @@
   content: "";
   position: absolute;
   inset: 1px;
-  background: rgb(var(--black-rgb) / 0.92);
+  background: rgb(var(--bg-rgb) / 0.92);
   clip-path: polygon(
     calc(var(--cut) - 0.6px) 0,
     100% 0,
@@ -135,14 +135,14 @@
 }
 
 .btn-ghost:hover {
-  color: var(--eggshell);
-  filter: drop-shadow(0 0 14px rgb(var(--gold-rgb) / 0.35));
+  color: var(--fg);
+  filter: drop-shadow(0 0 14px rgb(var(--accent-rgb) / 0.35));
 }
 
 .btn-ghost:hover .btn-bg::before {
   background:
-    linear-gradient(rgb(var(--gold-rgb) / 0.14), rgb(var(--gold-rgb) / 0.14)),
-    rgb(var(--black-rgb) / 0.92);
+    linear-gradient(rgb(var(--accent-rgb) / 0.14), rgb(var(--accent-rgb) / 0.14)),
+    rgb(var(--bg-rgb) / 0.92);
 }
 
 /* =========================================================
@@ -155,8 +155,8 @@
   border: 1px solid var(--line);
   border-radius: 4px;
   box-shadow:
-    0 24px 60px -24px rgb(var(--black-rgb) / 0.9),
-    inset 0 1px 0 rgb(var(--eggshell-rgb) / 0.04);
+    0 24px 60px -24px rgb(var(--bg-rgb) / 0.9),
+    inset 0 1px 0 rgb(var(--fg-rgb) / 0.04);
 }
 
 /* Four glowing corner brackets that "lock on" when hovered */
@@ -165,7 +165,7 @@
   position: absolute;
   inset: -1px;
   pointer-events: none;
-  --c: var(--corner, var(--gold));
+  --c: var(--corner, var(--accent));
   background:
     linear-gradient(var(--c), var(--c)) top left / 16px 2px,
     linear-gradient(var(--c), var(--c)) top left / 2px 16px,
@@ -197,7 +197,7 @@
   right: 14%;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
   opacity: 0.8;
 }
 
@@ -208,7 +208,7 @@
   gap: 1rem;
   padding: 0.8rem 1.15rem;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(90deg, rgb(var(--gold-rgb) / 0.08), transparent 65%);
+  background: linear-gradient(90deg, rgb(var(--accent-rgb) / 0.08), transparent 65%);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.16em;
@@ -217,7 +217,7 @@
 }
 
 .panel-bar-title {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .panel-bar-status {
@@ -237,8 +237,8 @@
   background: conic-gradient(
     from var(--angle),
     transparent 0 68%,
-    var(--gold) 80%,
-    var(--cherry) 90%,
+    var(--accent) 80%,
+    var(--accent-2) 90%,
     transparent 100%
   );
   -webkit-mask:
@@ -262,13 +262,13 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--accent);
   animation: ledPulse 2s ease-out infinite;
 }
 
-.led.is-cherry {
-  background: var(--cherry);
-  animation-name: ledPulseCherry;
+.led.is-alt {
+  background: var(--accent-2);
+  animation-name: ledPulseAlt;
 }
 
 /* =========================================================
@@ -297,19 +297,19 @@
   font-size: 0.76rem;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .sec-kicker::before {
   content: "";
   width: 30px;
   height: 1px;
-  background: var(--gold);
-  box-shadow: var(--glow-gold);
+  background: var(--accent);
+  box-shadow: var(--glow-accent);
 }
 
 .sec-index {
-  color: var(--cherry);
+  color: var(--accent-2);
   font-weight: 600;
 }
 
@@ -325,7 +325,7 @@
 }
 
 .sec-title .accent .scramble-live {
-  background: var(--grad-heat-loop);
+  background: var(--grad-text-loop);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -338,13 +338,13 @@
   width: 120px;
   height: 2px;
   transform-origin: left center;
-  background: linear-gradient(90deg, var(--gold), var(--cherry), transparent);
-  box-shadow: 0 0 12px rgb(var(--gold-rgb) / 0.45);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), transparent);
+  box-shadow: 0 0 12px rgb(var(--accent-rgb) / 0.45);
 }
 
 .sec-head.is-center .sec-rule {
   transform-origin: center;
-  background: linear-gradient(90deg, transparent, var(--gold), var(--cherry), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
 }
 
 .sec-sub {

@@ -56,7 +56,7 @@ function About() {
           <div className="panel-bar">
             <span className="panel-bar-title">SYS://profile.log</span>
             <span className="panel-bar-status">
-              <span className="led is-cherry" /> Live
+              <span className="led is-alt" /> Live
             </span>
           </div>
 

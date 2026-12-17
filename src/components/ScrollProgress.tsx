@@ -1,6 +1,6 @@
 import { motion, useScroll, useSpring } from "framer-motion";
 
-/** Thin gold→cherry beam across the top showing page scroll progress. */
+/** Thin gradient beam across the top showing page scroll progress. */
 function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });

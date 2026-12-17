@@ -16,11 +16,11 @@
 }
 
 .nav.is-scrolled {
-  background: rgb(var(--black-rgb) / 0.78);
+  background: rgb(var(--bg-rgb) / 0.78);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
   border-bottom-color: var(--line);
-  box-shadow: 0 10px 40px -20px rgb(var(--black-rgb) / 0.9);
+  box-shadow: 0 10px 40px -20px rgb(var(--bg-rgb) / 0.9);
 }
 
 .nav.is-scrolled::after {
@@ -30,7 +30,7 @@
   right: 0;
   bottom: -1px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(var(--gold-rgb) / 0.6), rgb(var(--cherry-rgb) / 0.6), transparent);
+  background: linear-gradient(90deg, transparent, rgb(var(--accent-rgb) / 0.6), rgb(var(--accent-2-rgb) / 0.6), transparent);
 }
 
 .nav-inner {
@@ -61,7 +61,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 6px rgb(var(--gold-rgb) / 0.55));
+  filter: drop-shadow(0 0 6px rgb(var(--accent-rgb) / 0.55));
   transition: transform 0.8s var(--ease-out);
 }
 
@@ -75,7 +75,7 @@
   font-weight: 900;
   font-size: 0.78rem;
   letter-spacing: 0.04em;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .nav-brand-text {
@@ -88,7 +88,7 @@
   font-weight: 700;
   font-size: 0.84rem;
   letter-spacing: 0.2em;
-  color: var(--eggshell);
+  color: var(--fg);
 }
 
 .nav-brand-role {
@@ -96,7 +96,7 @@
   font-size: 0.6rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .nav-links {
@@ -123,23 +123,23 @@
 
 .nav-idx {
   font-size: 0.64rem;
-  color: var(--cherry);
+  color: var(--accent-2);
   font-weight: 600;
 }
 
 .nav-link:hover,
 .nav-link.is-active {
-  color: var(--eggshell);
+  color: var(--fg);
 }
 
 .nav-indicator {
   position: absolute;
   inset: 0;
   z-index: -1;
-  border: 1px solid rgb(var(--gold-rgb) / 0.3);
+  border: 1px solid rgb(var(--accent-rgb) / 0.3);
   border-radius: 3px;
-  background: linear-gradient(180deg, rgb(var(--gold-rgb) / 0.12), rgb(var(--gold-rgb) / 0.02));
-  box-shadow: 0 0 18px -4px rgb(var(--gold-rgb) / 0.35);
+  background: linear-gradient(180deg, rgb(var(--accent-rgb) / 0.12), rgb(var(--accent-rgb) / 0.02));
+  box-shadow: 0 0 18px -4px rgb(var(--accent-rgb) / 0.35);
 }
 
 .nav-indicator::after {
@@ -149,8 +149,8 @@
   right: 22%;
   bottom: -1px;
   height: 2px;
-  background: var(--gold);
-  box-shadow: 0 0 10px var(--gold);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
 }
 
 .nav-hud {
@@ -160,7 +160,7 @@
   padding: 0.45rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 3px;
-  background: rgb(var(--iron-rgb) / 0.18);
+  background: rgb(var(--surface-rgb) / 0.55);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.14em;
@@ -171,7 +171,7 @@
 
 .nav-hud b {
   font-weight: 500;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .nav-burger {
@@ -183,7 +183,7 @@
   padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: 3px;
-  background: rgb(var(--gold-rgb) / 0.06);
+  background: rgb(var(--accent-rgb) / 0.06);
   cursor: pointer;
 }
 
@@ -192,8 +192,8 @@
   left: 11px;
   right: 11px;
   height: 2px;
-  background: var(--gold);
-  box-shadow: 0 0 8px rgb(var(--gold-rgb) / 0.8);
+  background: var(--accent);
+  box-shadow: 0 0 8px rgb(var(--accent-rgb) / 0.8);
   transition:
     transform 0.3s var(--ease-out),
     top 0.3s var(--ease-out);
@@ -225,7 +225,7 @@
   display: grid;
   align-content: center;
   padding: calc(var(--nav-h) + 1rem) 8vw 3rem;
-  background: rgb(var(--black-rgb) / 0.95);
+  background: rgb(var(--bg-rgb) / 0.95);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
@@ -238,7 +238,7 @@
   right: 0;
   height: 6px;
   opacity: 0.55;
-  background: repeating-linear-gradient(-45deg, var(--gold) 0 8px, var(--black) 8px 16px);
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 8px, var(--bg) 8px 16px);
 }
 
 .nav-overlay-list {
@@ -260,19 +260,19 @@
   font-size: clamp(1.4rem, 6vw, 2.1rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--eggshell);
+  color: var(--fg);
 }
 
 .nav-overlay-link span {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   letter-spacing: 0.1em;
-  color: var(--cherry);
+  color: var(--accent-2);
 }
 
 .nav-overlay-link.is-active {
-  color: var(--gold);
-  text-shadow: 0 0 18px rgb(var(--gold-rgb) / 0.45);
+  color: var(--accent);
+  text-shadow: 0 0 18px rgb(var(--accent-rgb) / 0.45);
 }
 
 .nav-overlay-foot {

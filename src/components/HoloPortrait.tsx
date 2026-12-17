@@ -90,7 +90,7 @@ function HoloPortrait() {
           ID // AP-2022
         </span>
         <span className="holo-tag holo-tag--status" aria-hidden="true">
-          <span className="led is-cherry" /> Online
+          <span className="led is-alt" /> Online
         </span>
         <span className="holo-tag holo-tag--loc" aria-hidden="true">
           <FiMapPin /> {profile.location}

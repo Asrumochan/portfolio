@@ -65,7 +65,7 @@ function Experience() {
                   <p className="log-desc">{item.description}</p>
                   {isCurrent ? (
                     <span className="log-live">
-                      <span className="led is-cherry" /> Current mission
+                      <span className="led is-alt" /> Current mission
                     </span>
                   ) : null}
                 </motion.article>

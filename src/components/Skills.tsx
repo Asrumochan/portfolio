@@ -39,13 +39,13 @@ const skillIcons: Record<string, IconType> = {
   Postman: SiPostman,
 };
 
-/* Each category gets one palette colour: gold, cherry, eggshell */
+/* Each category gets one theme tone (see .tone-1/2/3 in about-skills.css) */
 const categoryMeta: Record<string, { tone: string; icon: IconType }> = {
-  Frontend: { tone: "tone-gold", icon: FiLayout },
-  Backend: { tone: "tone-cherry", icon: FiServer },
-  Tools: { tone: "tone-eggshell", icon: FiTool },
+  Frontend: { tone: "tone-1", icon: FiLayout },
+  Backend: { tone: "tone-2", icon: FiServer },
+  Tools: { tone: "tone-3", icon: FiTool },
 };
-const fallbackMeta = { tone: "tone-gold", icon: FiCode };
+const fallbackMeta = { tone: "tone-1", icon: FiCode };
 
 /* Orbit radius (% of the system), period (s), start angle offset, direction */
 const orbits = [
@@ -57,7 +57,7 @@ const orbits = [
 function Skills() {
   return (
     <section id="skills" className="section">
-      <span className="section-glow is-gold" style={{ top: "5%", left: "-30%" }} aria-hidden="true" />
+      <span className="section-glow is-accent" style={{ top: "5%", left: "-30%" }} aria-hidden="true" />
 
       <SectionHeading
         index="02"

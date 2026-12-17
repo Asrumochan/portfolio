@@ -23,19 +23,19 @@
 
 .about-cmd span {
   margin-right: 0.45rem;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .about-lead {
   margin: 0 0 1.6rem;
   font-size: 1.1rem;
   line-height: 1.85;
-  color: var(--eggshell);
+  color: var(--fg);
 }
 
 .about-lead strong {
   font-weight: 600;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .about-specs {
@@ -47,11 +47,11 @@
 
 .about-specs div {
   padding-left: 0.85rem;
-  border-left: 2px solid var(--gold);
+  border-left: 2px solid var(--accent);
 }
 
 .about-specs div:nth-child(even) {
-  border-left-color: var(--cherry);
+  border-left-color: var(--accent-2);
 }
 
 .about-specs dt {
@@ -65,11 +65,11 @@
 .about-specs dd {
   margin: 0.2rem 0 0;
   font-weight: 600;
-  color: var(--eggshell);
+  color: var(--fg);
 }
 
 .about-specs dd.is-live {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .module-chips {
@@ -88,11 +88,11 @@
   padding: 0.42rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 2px;
-  background: rgb(var(--iron-rgb) / 0.3);
+  background: rgb(var(--surface-rgb) / 0.7);
   font-family: var(--font-mono);
   font-size: 0.74rem;
   letter-spacing: 0.06em;
-  color: var(--eggshell);
+  color: var(--fg);
   transition:
     background 0.2s ease,
     border-color 0.2s ease,
@@ -100,13 +100,13 @@
 }
 
 .module-chip svg {
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .module-chip:hover {
   transform: translateY(-2px);
   border-color: var(--line-strong);
-  background: rgb(var(--gold-rgb) / 0.12);
+  background: rgb(var(--accent-rgb) / 0.12);
 }
 
 .about-stats {
@@ -138,7 +138,7 @@
   display: grid;
   place-items: center;
   font-size: 1.15rem;
-  color: var(--gold);
+  color: var(--accent);
 }
 
 .stat-gauge::before {
@@ -146,7 +146,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px dashed rgb(var(--gold-rgb) / 0.5);
+  border: 1px dashed rgb(var(--accent-rgb) / 0.5);
   animation: spin 16s linear infinite;
 }
 
@@ -156,7 +156,7 @@
   inset: 6px;
   border-radius: 50%;
   border: 2px solid transparent;
-  border-top-color: var(--cherry);
+  border-top-color: var(--accent-2);
   animation: spin 3s linear infinite;
 }
 
@@ -167,7 +167,7 @@
   font-size: clamp(2.3rem, 1.6rem + 2.2vw, 3.3rem);
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  background: var(--grad-heat);
+  background: var(--grad-text);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -186,16 +186,16 @@
    Skills — orbital tech system
    ========================================================= */
 
-.tone-gold {
-  --tone: var(--gold);
+.tone-1 {
+  --tone: var(--accent);
 }
 
-.tone-cherry {
-  --tone: var(--cherry);
+.tone-2 {
+  --tone: var(--accent-2);
 }
 
-.tone-eggshell {
-  --tone: var(--eggshell);
+.tone-3 {
+  --tone: var(--accent-3-lift);
 }
 
 .skills-grid {
@@ -216,7 +216,7 @@
   position: absolute;
   inset: 1%;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, rgb(var(--gold-rgb) / 0.16), transparent 22%);
+  background: conic-gradient(from 0deg, rgb(var(--accent-rgb) / 0.16), transparent 22%);
   animation: spin 7s linear infinite;
 }
 
@@ -228,15 +228,15 @@
   background: radial-gradient(
     circle closest-side,
     transparent 0 32%,
-    rgb(var(--gold-rgb) / 0.08) 32.5%,
+    rgb(var(--accent-rgb) / 0.08) 32.5%,
     transparent 33.2%,
     transparent 65%,
-    rgb(var(--gold-rgb) / 0.08) 65.5%,
+    rgb(var(--accent-rgb) / 0.08) 65.5%,
     transparent 66.2%
   );
 }
 
-/* A small "star" core: eggshell → gold → cherry → black */
+/* A small "star" core: fg → accent-2 → accent-3 → bg */
 .orbit-core {
   position: absolute;
   inset: 38%;
@@ -245,12 +245,12 @@
   place-content: center;
   justify-items: center;
   gap: 0.15rem;
-  color: var(--black);
-  background: radial-gradient(circle at 35% 30%, var(--eggshell) 0%, var(--gold) 30%, var(--cherry) 72%, var(--black) 100%);
+  color: var(--bg);
+  background: radial-gradient(circle at 35% 30%, var(--fg) 0%, var(--accent-2) 38%, var(--accent-3) 72%, var(--bg) 100%);
   box-shadow:
-    0 0 40px rgb(var(--gold-rgb) / 0.5),
-    0 0 90px rgb(var(--cherry-rgb) / 0.45),
-    inset -8px -10px 22px rgb(var(--black-rgb) / 0.45);
+    0 0 40px rgb(var(--accent-rgb) / 0.5),
+    0 0 90px rgb(var(--accent-3-rgb) / 0.55),
+    inset -8px -10px 22px rgb(var(--bg-rgb) / 0.45);
   animation: orbBreath 4s ease-in-out infinite;
 }
 
@@ -307,7 +307,7 @@
   height: 46px;
   border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--tone) 65%, transparent);
-  background: rgb(var(--black-rgb) / 0.94);
+  background: rgb(var(--bg-rgb) / 0.94);
   font-size: 1.3rem;
   color: var(--tone);
   pointer-events: auto;
@@ -326,13 +326,13 @@
   left: 50%;
   padding: 0.25rem 0.5rem;
   border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
-  background: rgb(var(--black-rgb) / 0.94);
+  background: rgb(var(--bg-rgb) / 0.94);
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--eggshell);
+  color: var(--fg);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, -4px);
@@ -404,7 +404,7 @@
   font-size: 1rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--eggshell);
+  color: var(--fg);
 }
 
 .skill-panel-count {
@@ -432,9 +432,9 @@
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--line-soft);
   border-radius: 3px;
-  background: rgb(var(--iron-rgb) / 0.16);
+  background: rgb(var(--surface-rgb) / 0.5);
   font-size: 0.92rem;
-  color: var(--eggshell);
+  color: var(--fg);
   transition:
     border-color 0.2s ease,
     background 0.2s ease,
