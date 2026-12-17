@@ -6,7 +6,7 @@
  * Change a hex value below and every colour on the site updates:
  *   • all CSS  — applyThemeColors() (called in main.tsx) writes these as
  *                CSS variables: --fg, --accent, --accent-2, --accent-3,
- *                --surface, --bg (+ "-rgb" channel versions for alpha)
+ *                --surface, --bg, --success (+ "-rgb" versions for alpha)
  *   • canvases — the starfield and the holographic globe import them
  *   • browser  — the mobile address-bar colour and the tab favicon
  *
@@ -20,6 +20,8 @@ export const palette = {
   brightIndigo: "#232ED1",
   prussianBlue: "#101D42",
   inkBlack: "#0D1317",
+  /** Success feedback only (e.g. "message sent") */
+  signalGreen: "#3DDC97",
 } as const;
 
 /** 2. Which palette colour plays which role in the UI. */
@@ -36,6 +38,8 @@ export const colors = {
   surface: palette.prussianBlue,
   /** Page background */
   bg: palette.inkBlack,
+  /** Success states: sent button, success pop-up, confetti */
+  success: palette.signalGreen,
 };
 
 export type ColorRole = keyof typeof colors;
@@ -75,6 +79,7 @@ const cssVariableNames: Record<ColorRole, string> = {
   accent3: "accent-3",
   surface: "surface",
   bg: "bg",
+  success: "success",
 };
 
 function faviconSvg(): string {

@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import emailjs from "@emailjs/browser";
 import { AnimatePresence, motion } from "framer-motion";
-import { FiAlertTriangle, FiCheckCircle, FiLoader, FiSend } from "react-icons/fi";
+import type { Variants } from "framer-motion";
+import { FiAlertTriangle, FiCheck, FiSend } from "react-icons/fi";
+import { colors } from "../constants/colors";
 import { profile } from "../constants/portfolioData";
 import { cn } from "../utils/cn";
 import Button from "./ui/Button";
@@ -25,6 +27,48 @@ const statusLabels: Record<Status, string> = {
   error: "Signal lost",
 };
 
+/* Paper plane on the submit button: taxis while sending, takes off on success */
+const planeVariants: Variants = {
+  idle: {
+    x: [-18, 0],
+    y: [10, 0],
+    rotate: 0,
+    scale: 1,
+    opacity: [0, 1],
+    color: colors.bg,
+    transition: { duration: 0.4 },
+  },
+  taxi: {
+    y: [0, -3, 0],
+    rotate: [0, -10, 0],
+    transition: { duration: 0.7, repeat: Infinity, ease: "easeInOut" },
+  },
+  fly: {
+    x: [0, -8, 165],
+    y: [0, 4, -95],
+    rotate: [0, 12, -28],
+    scale: [1, 1.15, 0.6],
+    opacity: [1, 1, 0],
+    color: [colors.bg, colors.success, colors.success],
+    transition: { duration: 0.95, times: [0, 0.2, 1], ease: "easeIn" },
+  },
+};
+
+/* Confetti burst around the success tick (fixed positions — no randomness in render) */
+const CONFETTI = Array.from({ length: 16 }, (_, index) => {
+  const angle = (index / 16) * Math.PI * 2 + (index % 2 ? 0.18 : -0.12);
+  const distance = 60 + (index % 3) * 16;
+  return {
+    x: Math.cos(angle) * distance,
+    y: Math.sin(angle) * distance,
+    rotate: (index % 2 ? 1 : -1) * (120 + index * 12),
+    tone: ["is-success", "is-accent", "is-accent-2"][index % 3],
+    shape: index % 4 === 0 ? "is-bar" : null,
+  };
+});
+
+const SUCCESS_VISIBLE_MS = 7000;
+
 type ContactFormProps = {
   className?: string;
 };
@@ -33,6 +77,26 @@ type ContactFormProps = {
 function ContactForm({ className }: ContactFormProps) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  /** Close the success pop-up; if focus was inside the form, put it back in the first field. */
+  const dismissSuccess = useCallback(() => {
+    const form = formRef.current;
+    const hadFocus = form ? form.contains(document.activeElement) : false;
+    setStatus("idle");
+    if (hadFocus) {
+      requestAnimationFrame(() => form?.querySelector<HTMLInputElement>("input")?.focus());
+    }
+  }, []);
+
+  // The success pop-up closes itself after a few seconds
+  useEffect(() => {
+    if (status !== "success") {
+      return;
+    }
+    const timer = window.setTimeout(dismissSuccess, SUCCESS_VISIBLE_MS);
+    return () => window.clearTimeout(timer);
+  }, [status, dismissSuccess]);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -133,9 +197,39 @@ function ContactForm({ className }: ContactFormProps) {
   };
 
   const sending = status === "sending";
+  const sent = status === "success";
+  const planeState = sending ? "taxi" : sent ? "fly" : "idle";
+
+  const planeIcon = (
+    <span className="plane-slot">
+      {sent ? (
+        <svg className="plane-trail" viewBox="0 0 170 100" aria-hidden="true">
+          <motion.path
+            d="M4 96C60 90 110 60 166 4"
+            initial={{ pathLength: 0, opacity: 0 }}
+            animate={{ pathLength: 1, opacity: [0, 0.9, 0] }}
+            transition={{ duration: 1.15, ease: "easeOut" }}
+          />
+        </svg>
+      ) : null}
+      <motion.span className="plane" variants={planeVariants} initial={false} animate={planeState}>
+        <FiSend />
+      </motion.span>
+      {sent ? (
+        <motion.span
+          className="plane-check"
+          initial={{ scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ delay: 0.5, type: "spring", stiffness: 420, damping: 16 }}
+        >
+          <FiCheck />
+        </motion.span>
+      ) : null}
+    </span>
+  );
 
   return (
-    <form className={cn("hud-panel beam-border contact-form", className)} onSubmit={onSubmit}>
+    <form ref={formRef} className={cn("hud-panel beam-border contact-form", className)} onSubmit={onSubmit}>
       <div className="form-hazard hazard" aria-hidden="true" />
       <div className="panel-bar">
         <span className="panel-bar-title">TX://transmission-console</span>
@@ -175,29 +269,13 @@ function ContactForm({ className }: ContactFormProps) {
         </label>
 
         <div className="form-foot">
-          <Button
-            type="submit"
-            disabled={sending}
-            icon={sending ? <FiLoader className="btn-spinner" /> : <FiSend />}
-          >
-            {sending ? "Transmitting…" : "Transmit message"}
+          <Button type="submit" disabled={sending} icon={planeIcon} className={sent ? "is-sent" : undefined}>
+            {sending ? "Transmitting…" : sent ? "Sent!" : "Transmit message"}
           </Button>
           <p className="form-note">Auto-confirmation sent to your inbox</p>
         </div>
 
         <AnimatePresence mode="wait">
-          {status === "success" ? (
-            <motion.p
-              key="success"
-              className="form-status is-ok"
-              role="status"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-            >
-              <FiCheckCircle aria-hidden="true" /> Transmission received — message sent successfully.
-            </motion.p>
-          ) : null}
           {status === "error" ? (
             <motion.p
               key="error"
@@ -214,6 +292,72 @@ function ContactForm({ className }: ContactFormProps) {
           ) : null}
         </AnimatePresence>
       </div>
+
+      {/* Playful success pop-up over the form, after the plane has taken off */}
+      <AnimatePresence>
+        {sent ? (
+          <motion.div
+            className="tx-success"
+            role="status"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, delay: 0.55 }}
+          >
+            <motion.div
+              className="tx-success-card"
+              initial={{ opacity: 0, scale: 0.6, y: 30 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.7 }}
+            >
+              <div className="tx-success-badge" aria-hidden="true">
+                {CONFETTI.map((piece, index) => (
+                  <motion.span
+                    key={index}
+                    className={cn("confetti", piece.tone, piece.shape)}
+                    initial={{ x: 0, y: 0, opacity: 0, scale: 0, rotate: 0 }}
+                    animate={{
+                      x: [0, piece.x],
+                      y: [0, piece.y],
+                      opacity: [0, 1, 0],
+                      scale: [0, 1, 0.7],
+                      rotate: [0, piece.rotate],
+                    }}
+                    transition={{ duration: 1.2, delay: 1.05, ease: "easeOut" }}
+                  />
+                ))}
+                <svg viewBox="0 0 52 52">
+                  <motion.circle
+                    cx="26"
+                    cy="26"
+                    r="24"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.6, delay: 0.85, ease: "easeOut" }}
+                  />
+                  <motion.path
+                    d="M15 27l7 7 15-16"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.4, delay: 1.3, ease: "easeOut" }}
+                  />
+                </svg>
+              </div>
+              <p className="tx-success-title">
+                Transmission <span>received!</span>
+              </p>
+              <p className="tx-success-text">
+                Thanks for reaching out — I&apos;ll get back to you soon. A confirmation is on its way to your
+                inbox.
+              </p>
+              <button type="button" className="tx-success-again" onClick={dismissSuccess} autoFocus>
+                Send another
+              </button>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </form>
   );
 }

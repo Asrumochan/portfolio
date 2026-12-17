@@ -331,8 +331,179 @@
   color: var(--fg);
 }
 
-.btn-spinner {
-  animation: spin 1s linear infinite;
+/* =========================================================
+   "Sent" sequence: paper plane take-off + success pop-up
+   ========================================================= */
+
+.plane-slot {
+  position: relative;
+  display: inline-grid;
+}
+
+.plane-slot > .plane,
+.plane-slot > .plane-check {
+  grid-area: 1 / 1;
+  display: inline-flex;
+}
+
+.plane-check {
+  color: var(--bg);
+}
+
+/* Dashed contrail drawn behind the departing plane */
+.plane-trail {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 170px;
+  height: 100px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.plane-trail path {
+  fill: none;
+  stroke: var(--success);
+  stroke-width: 2;
+  stroke-dasharray: 3 6;
+  stroke-linecap: round;
+}
+
+/* The button turns green once the plane has left */
+.btn-primary.is-sent .btn-bg {
+  background: var(--success);
+  transition: background 0.3s ease 0.35s;
+}
+
+.tx-success {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  border-radius: inherit;
+  background: rgb(var(--bg-rgb) / 0.78);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.tx-success-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  width: min(360px, 100%);
+  padding: 1.7rem 1.5rem 1.4rem;
+  border: 1px solid rgb(var(--success-rgb) / 0.55);
+  border-radius: 16px;
+  text-align: center;
+  background: linear-gradient(160deg, rgb(var(--success-rgb) / 0.16), rgb(var(--surface-rgb) / 0.94) 65%);
+  box-shadow:
+    0 0 0 1px rgb(var(--success-rgb) / 0.12),
+    0 30px 80px -30px rgb(var(--success-rgb) / 0.6);
+}
+
+.tx-success-badge {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  margin-bottom: 0.3rem;
+}
+
+.tx-success-badge svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.tx-success-badge circle {
+  fill: rgb(var(--success-rgb) / 0.14);
+  stroke: var(--success);
+  stroke-width: 2.5;
+}
+
+.tx-success-badge path {
+  fill: none;
+  stroke: var(--success);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgb(var(--success-rgb) / 0.8));
+}
+
+.confetti {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.confetti.is-bar {
+  width: 4px;
+  height: 11px;
+  margin: -5.5px 0 0 -2px;
+  border-radius: 2px;
+}
+
+.confetti.is-success {
+  background: var(--success);
+}
+
+.confetti.is-accent {
+  background: var(--accent);
+}
+
+.confetti.is-accent-2 {
+  background: var(--accent-2);
+}
+
+.tx-success-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+
+.tx-success-title span {
+  color: var(--success);
+}
+
+.tx-success-text {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.tx-success-again {
+  margin-top: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid rgb(var(--success-rgb) / 0.6);
+  border-radius: 999px;
+  background: rgb(var(--success-rgb) / 0.12);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--success);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.tx-success-again:hover {
+  background: var(--success);
+  color: var(--bg);
 }
 
 /* Form fills its grid column in the Contact section */

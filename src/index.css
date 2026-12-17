@@ -21,6 +21,7 @@
      --accent-3  --accent-3-rgb   deep highlight
      --surface   --surface-rgb    panels
      --bg        --bg-rgb         page background
+     --success   --success-rgb    success feedback (sent!)
 
    Use the "-rgb" versions for transparency: rgb(var(--accent-rgb) / 0.3)
    Everything below is derived from those variables.
