@@ -2,7 +2,6 @@ import { useCallback, useState } from "react";
 import type { PointerEvent } from "react";
 import { motion } from "framer-motion";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
-import resumePdf from "../assets/ASRUMOCHAN_PARIDA.pdf";
 import { profile, projects } from "../constants/portfolioData";
 import { easeOut, fadeUp, stagger } from "../animations/variants";
 import { useScramble } from "../hooks/useScramble";
@@ -116,7 +115,7 @@ function Hero() {
               Hire Me
             </Button>
             <Button
-              href={resumePdf}
+              href={profile.resume}
               variant="ghost"
               icon={<FiDownload />}
               download="Asrumochan_Parida_CV.pdf"

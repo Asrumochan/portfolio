@@ -1,3 +1,6 @@
+// Résumé PDF: to update it, put the new file in src/assets and change this one line.
+import resumePdf from "../assets/ASRUMOCHAN_PARIDA_AROHAK.pdf";
+
 export type SkillCategory = {
   title: string;
   /** Text in brackets is shown as a small note, e.g. "JavaScript (ES6+)". */
@@ -235,7 +238,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/asrumochan-parida-9975361a5/",
   github: "https://github.com/Asrumochan",
   mobile: "6370622566",
-  resume: "#",
+  resume: resumePdf,
   location: "Remote",
   githubUsername: "Asrumochan",
 };

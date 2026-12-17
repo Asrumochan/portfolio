@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { FiArrowUpRight, FiCheck, FiCopy, FiDownload } from "react-icons/fi";
-import resumePdf from "../assets/ASRUMOCHAN_PARIDA.pdf";
 import { profile } from "../constants/portfolioData";
 import { fadeUp } from "../animations/variants";
 import { cn } from "../utils/cn";
@@ -80,7 +79,7 @@ function Contact() {
             <a href={`tel:${profile.mobile}`}>{profile.mobile}</a>
           </li>
           <li>
-            <a href={resumePdf} download="Asrumochan_Parida_CV.pdf">
+            <a href={profile.resume} download="Asrumochan_Parida_CV.pdf">
               Résumé (PDF) <FiDownload aria-hidden="true" />
             </a>
           </li>
