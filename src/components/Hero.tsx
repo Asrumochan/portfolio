@@ -1,3 +1,4 @@
+import { useCallback, useState } from "react";
 import type { PointerEvent } from "react";
 import { motion } from "framer-motion";
 import { FiArrowRight, FiDownload } from "react-icons/fi";
@@ -8,6 +9,7 @@ import { useScramble } from "../hooks/useScramble";
 import { useTypewriter } from "../hooks/useTypewriter";
 import { cn } from "../utils/cn";
 import Button from "./ui/Button";
+import HireModal from "./HireModal";
 import HoloPortrait from "./HoloPortrait";
 
 function splitName(value: string): [string, string] {
@@ -43,6 +45,11 @@ function Hero() {
   const { output, replay } = useScramble(profile.name, { delay: 450, duration: 1400 });
   const [liveFirst, liveLast] = splitName(output);
   const { typed } = useTypewriter(profile.subtitle, { speed: 22, delay: 1300 });
+
+  // "Hire Me" opens the contact form in a dialog (callbacks stay stable across re-renders)
+  const [hireOpen, setHireOpen] = useState(false);
+  const openHire = useCallback(() => setHireOpen(true), []);
+  const closeHire = useCallback(() => setHireOpen(false), []);
 
   const handleNameHover = (event: PointerEvent<HTMLHeadingElement>) => {
     if (event.pointerType === "mouse") {
@@ -105,7 +112,7 @@ function Hero() {
           </motion.p>
 
           <motion.div className="hero-actions" variants={fadeUp}>
-            <Button href="#get-in-touch" icon={<FiArrowRight />}>
+            <Button type="button" onClick={openHire} icon={<FiArrowRight />} aria-haspopup="dialog">
               Hire Me
             </Button>
             <Button
@@ -152,6 +159,8 @@ function Hero() {
         Scroll
         <span className="hero-scroll-track" aria-hidden="true" />
       </motion.a>
+
+      <HireModal open={hireOpen} onClose={closeHire} />
     </section>
   );
 }
