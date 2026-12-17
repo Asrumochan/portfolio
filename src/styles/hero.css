@@ -809,7 +809,12 @@
 
 @media (max-width: 960px) {
   .hero {
-    padding: calc(var(--nav-h) + 1.2rem) 0 6rem;
+    padding: calc(var(--nav-h) + 1.2rem) 0 3.5rem;
+  }
+
+  /* Stats wrap on small screens; the floating scroll cue would collide */
+  .hero-scroll {
+    display: none;
   }
 
   .hero-inner {
