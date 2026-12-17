@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import type { IconType } from "react-icons";
 import { FaAws, FaBug, FaCss3Alt, FaHtml5, FaLinux, FaMicrosoft, FaPython, FaSass } from "react-icons/fa";
 import {
@@ -41,7 +42,8 @@ import {
 } from "react-icons/si";
 import { coreStackOrbit, skillCategories } from "../constants/portfolioData";
 import type { SkillCategory } from "../constants/portfolioData";
-import { fadeUp, scaleIn, stagger } from "../animations/variants";
+import { easeOut, fadeUp, scaleIn, stagger } from "../animations/variants";
+import { useMediaQuery } from "../hooks/useMediaQuery";
 import { cn } from "../utils/cn";
 import { parseSkill } from "../utils/skills";
 import type { CSSVars } from "../utils/style";
@@ -168,7 +170,68 @@ function SkillPanel({ category }: { category: SkillCategory }) {
   );
 }
 
+/** Phones: pick a category from a compact tab grid; one panel is shown at a time. */
+function SkillTabs() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = skillCategories[activeIndex] ?? skillCategories[0];
+
+  return (
+    <div className="skill-tabs">
+      <div className="skill-tablist" role="tablist" aria-label="Skill categories">
+        {skillCategories.map((category, index) => {
+          const meta = categoryMeta[category.title] ?? fallbackMeta;
+          const Icon = meta.icon;
+          const selected = index === activeIndex;
+
+          return (
+            <button
+              key={category.title}
+              type="button"
+              role="tab"
+              id={`skill-tab-${index}`}
+              aria-selected={selected}
+              aria-controls="skill-tabpanel"
+              className={cn("skill-tab", meta.tone, selected && "is-active")}
+              onClick={() => setActiveIndex(index)}
+            >
+              {selected ? (
+                <motion.span
+                  layoutId="skill-tab-bg"
+                  className="skill-tab-bg"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                />
+              ) : null}
+              <Icon aria-hidden="true" />
+              <span className="skill-tab-label">{category.title}</span>
+              <span className="skill-tab-count">
+                {category.learning ? "NEW" : String(category.items.length).padStart(2, "0")}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div id="skill-tabpanel" role="tabpanel" aria-labelledby={`skill-tab-${activeIndex}`}>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={active.title}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3, ease: easeOut }}
+          >
+            <SkillPanel category={active} />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
 function Skills() {
+  // Phones get the compact tab picker; larger screens show every panel
+  const compact = useMediaQuery("(max-width: 760px)");
+
   return (
     <section id="skills" className="section">
       <span className="section-glow is-accent" style={{ top: "5%", left: "-30%" }} aria-hidden="true" />
@@ -231,30 +294,36 @@ function Skills() {
           </div>
         </motion.div>
 
+        {compact ? null : (
+          <motion.div
+            className="skill-panels"
+            variants={stagger(0.12)}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, amount: 0.15 }}
+          >
+            {primaryCategories.map((category) => (
+              <SkillPanel key={category.title} category={category} />
+            ))}
+          </motion.div>
+        )}
+      </div>
+
+      {compact ? (
+        <SkillTabs />
+      ) : (
         <motion.div
-          className="skill-panels"
-          variants={stagger(0.12)}
+          className="skills-secondary"
+          variants={stagger(0.08)}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.1 }}
         >
-          {primaryCategories.map((category) => (
+          {secondaryCategories.map((category) => (
             <SkillPanel key={category.title} category={category} />
           ))}
         </motion.div>
-      </div>
-
-      <motion.div
-        className="skills-secondary"
-        variants={stagger(0.08)}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.1 }}
-      >
-        {secondaryCategories.map((category) => (
-          <SkillPanel key={category.title} category={category} />
-        ))}
-      </motion.div>
+      )}
     </section>
   );
 }

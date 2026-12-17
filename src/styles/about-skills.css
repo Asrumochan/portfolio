@@ -545,6 +545,78 @@
 }
 
 /* =========================================================
+   Phones: compact skill tab picker (rendered only ≤ 760px)
+   ========================================================= */
+
+.skill-tabs {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.skill-tablist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.skill-tab {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgb(var(--surface-rgb) / 0.5);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--fg);
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.skill-tab svg {
+  flex-shrink: 0;
+  font-size: 1rem;
+  color: var(--tone);
+}
+
+.skill-tab-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.skill-tab-count {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+}
+
+.skill-tab.is-active {
+  border-color: color-mix(in srgb, var(--tone) 70%, transparent);
+}
+
+.skill-tab.is-active .skill-tab-count {
+  color: var(--fg);
+}
+
+.skill-tab-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+  box-shadow: 0 0 18px -6px var(--tone);
+}
+
+/* =========================================================
    Responsive
    ========================================================= */
 
@@ -556,6 +628,12 @@
 
   .orbit {
     width: min(100%, 400px);
+  }
+}
+
+@media (max-width: 760px) {
+  .orbit {
+    width: min(100%, 300px);
   }
 }
 

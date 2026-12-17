@@ -811,6 +811,43 @@
   }
 }
 
+/* Phones: the two tapes sit as separate bands (no crossing), both fully visible */
+@media (max-width: 760px) {
+  .tapes {
+    height: 220px;
+  }
+
+  .tape--front {
+    top: 33%;
+    padding: 0.85rem 0;
+    transform: translateY(-50%) rotate(-2.5deg);
+  }
+
+  .tape--back {
+    top: 73%;
+    padding: 0.8rem 0;
+    transform: translateY(-50%) rotate(2deg);
+    opacity: 1;
+    box-shadow: 0 0 40px -12px rgb(var(--accent-3-rgb) / 0.8);
+  }
+
+  .tape-item {
+    gap: 1.4rem;
+    padding-right: 1.4rem;
+    font-size: 1.15rem;
+  }
+
+  .tape-item.is-serif {
+    font-size: 1.65rem;
+  }
+
+  .tape--back .tape-item,
+  .tape--back .tape-item.is-serif {
+    font-size: 0.8rem;
+    letter-spacing: 0.24em;
+  }
+}
+
 @media (max-width: 560px) {
   .hero-masthead {
     justify-content: center;
